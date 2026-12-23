@@ -1396,8 +1396,8 @@ def build_lights():
         for xx in range(256):
             dx, dy = (xx - 127.5) / 128, (yy - 71.5) / 72
             d = math.sqrt(dx * dx * 0.9 + dy * dy)
-            a = max(0.0, min(1.0, (d - 0.55) / 0.6))
-            vp[xx, yy] = (4, 2, 10, int((a ** 1.6) * 200))
+            a = max(0.0, min(1.0, (d - 0.7) / 0.55))
+            vp[xx, yy] = (4, 2, 10, int((a ** 1.8) * 130))
     v.save(os.path.join(SPR, "vignette.png"))
 
 

@@ -25,7 +25,18 @@ func _ready() -> void:
 ## Tes headless: setiap halaman menu harus muat di viewport 480x270.
 func _ui_test() -> void:
 	var fails := 0
-	var vs := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
+	# 1) skala layar: harus penuh (tanpa bingkai hitam) & skala bulat untuk berbagai HP
+	for win in [Vector2(2400, 1080), Vector2(2400, 1008), Vector2(2340, 1080), Vector2(1600, 720),
+			Vector2(3200, 1440), Vector2(2960, 1340), Vector2(1920, 1080), Vector2(1280, 720)]:
+		var v: Dictionary = Game.compute_view(win)
+		var covered: Vector2 = Vector2(v["size"]) * v["scale"]
+		var ok_fill: bool = covered.x >= win.x and covered.y >= win.y and covered.x - win.x < v["scale"] and covered.y - win.y < v["scale"]
+		var ok_h: bool = v["size"].y >= Game.MIN_VIEW_H
+		print(("  [OK]   " if ok_fill and ok_h else "  [FAIL] ") + "layar %s -> skala %dx, area %s" % [str(win), v["scale"], str(v["size"])])
+		if not (ok_fill and ok_h):
+			fails += 1
+	# 2) menu muat di area terkecil (16:9 dengan tinggi minimum)
+	var vs := Vector2(Game.MIN_VIEW_H * 16.0 / 9.0, Game.MIN_VIEW_H)
 	for page in ["show_main", "show_levels", "show_characters", "show_settings"]:
 		call(page)
 		await get_tree().process_frame
@@ -152,7 +163,7 @@ func show_characters() -> void:
 		elif c["id"] == sel:
 			name_txt = "> " + name_txt
 		var b := UIKit.button(name_txt, _select_character.bind(String(c["id"])), 150)
-		b.custom_minimum_size.y = 22
+		b.custom_minimum_size.y = 20
 		b.disabled = not unlocked
 		b.tooltip_text = tr(c["desc_key"])
 		var cell := VBoxContainer.new()

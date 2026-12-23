@@ -39,6 +39,7 @@ func _ready() -> void:
 	load_game()
 	TranslationServer.set_locale(get_setting("locale", _default_locale()))
 	get_tree().root.size_changed.connect(_on_root_resized)
+	_apply_scaling()
 
 
 # ---------------------------------------------------------------- data & aset
@@ -276,7 +277,33 @@ signal view_resized()
 
 
 func _on_root_resized() -> void:
+	_apply_scaling()
 	view_resized.emit()
+
+
+const MIN_VIEW_H := 250.0   # tinggi area game minimum (px dunia); menu dirancang muat di sini
+
+
+## Pilih skala bilangan bulat terbesar yang tetap memberi tinggi >= MIN_VIEW_H, lalu set
+## ukuran viewport = layar / skala. Hasil: pixel art tetap tajam (skala bulat) DAN layar
+## selalu penuh tanpa bingkai hitam, berapa pun resolusi/area aman HP-nya.
+static func compute_view(win: Vector2) -> Dictionary:
+	var s := maxi(1, floori(win.y / MIN_VIEW_H))
+	return {"scale": s, "size": Vector2i(ceili(win.x / s), ceili(win.y / s))}
+
+
+func _apply_scaling() -> void:
+	var win := Vector2(DisplayServer.window_get_size())
+	if win.x <= 0 or win.y <= 0:
+		return
+	var v := compute_view(win)
+	var root := get_tree().root
+	if root.content_scale_size == v["size"]:
+		return
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	root.content_scale_size = v["size"]
 
 
 ## Safe area (notch / punch-hole) dalam koordinat viewport.

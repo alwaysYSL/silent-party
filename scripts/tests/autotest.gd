@@ -68,7 +68,7 @@ func _clear_area(a: NPC, radius: float) -> void:
 ## Konten UI muat di viewport.
 func fits(c: Control) -> bool:
 	var need := c.get_combined_minimum_size()
-	var vs: Vector2 = Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
+	var vs := Vector2(Game.MIN_VIEW_H * 16.0 / 9.0, Game.MIN_VIEW_H)
 	if need.x > vs.x or need.y > vs.y:
 		print("    butuh %s > layar %s" % [str(need), str(vs)])
 		return false
@@ -253,7 +253,7 @@ func _run_main() -> void:
 	check(Game.last_result.has("stars"), "hasil victory tersimpan: %s" % str(Game.last_result.get("total", -1)))
 	check(Game.level_record("house")["stars"] >= 1, "progress tersimpan ke save.json")
 	print("  skor akhir: ", Game.last_result)
-	check(fits(level.hud._overlay.get_child(1).get_child(0)), "layar victory muat di layar %s" % str(Game.view_size()))
+	check(fits(level.hud._overlay.get_child(1).get_child(0)), "layar victory muat di area terkecil")
 	_finish()
 
 
