@@ -92,6 +92,27 @@ func _run_main() -> void:
 			moving += 1
 	check(moving >= 14, "NPC menjalankan aktivitas pesta: %d" % moving)
 
+	# --- 0) pengaturan: zoom, kecerahan, panel di menu Pause ---
+	Game.set_setting("zoom", 6.0)
+	check(absf(level.camera.zoom.x - 6.0 / Game.ui_scale) < 0.01, "zoom 6x diterapkan ke kamera: %.2f" % level.camera.zoom.x)
+	Game.set_setting("zoom", 0.0)
+	var vs: Vector2 = Game.view_size()
+	var min_z := maxf(1.0, maxf(vs.x / (level.grid.w * 16.0), vs.y / (level.grid.h * 16.0)))
+	check(absf(level.camera.zoom.x - min_z) < 0.01, "zoom AUTO kembali (%.2f, batas peta %.2f)" % [level.camera.zoom.x, min_z])
+	Game.set_setting("brightness", 1.4)
+	check(level._bright.visible, "filter kecerahan aktif saat 140%")
+	Game.set_setting("brightness", 1.0)
+	Game.set_setting("vignette", 0.5)
+	check(absf(level._vignette.modulate.a - 0.5) < 0.01, "bayangan tepi 50%")
+	Game.set_setting("vignette", 1.0)
+	level.hud.set_paused(true)
+	level.hud.show_settings()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(fits(level.hud._overlay.get_child(1).get_child(0)), "panel pengaturan (Pause) muat di layar")
+	level.hud.set_paused(false)
+	Game.reset_settings()
+
 	# --- 1) kill bersih tanpa saksi (taman kosong) ---
 	var bouncer: NPC = null
 	for n in level.npc_manager.npcs:

@@ -48,6 +48,8 @@ var elapsed := 0.0
 var finished := false
 var _chasers: Dictionary = {}
 var _multi: Dictionary = {}        # source_id -> [count, time_left, pos]
+var _vignette: TextureRect
+var _bright: ColorRect
 var _shake := 0.0
 var _shake_t := 0.0
 var _glows: Array = []             # [sprite, base_alpha, pulse_speed]
@@ -245,7 +247,16 @@ func _build_world() -> void:
 	var vl := CanvasLayer.new()
 	vl.layer = 1
 	add_child(vl)
+	# kecerahan (shader membaca layar) - hanya aktif jika pengaturan != 100%
+	_bright = ColorRect.new()
+	_bright.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_bright.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://assets/shaders/brightness.gdshader")
+	_bright.material = sm
+	vl.add_child(_bright)
 	var vr := TextureRect.new()
+	_vignette = vr
 	vr.texture = load("res://assets/sprites/vignette.png")
 	vr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	vr.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -417,6 +428,9 @@ func _build_systems() -> void:
 	add_child(camera)
 	camera.make_current()
 	camera.reset_smoothing.call_deferred()
+	_apply_view_settings()
+	Game.settings_changed.connect(func(_k): _apply_view_settings())
+	Game.view_resized.connect(_apply_view_settings)
 
 	hud = preload("res://scripts/ui/hud.gd").new()
 	hud.level = self
@@ -450,6 +464,19 @@ func _process(delta: float) -> void:
 		if g[2] > 0.0:
 			g[0].modulate.a = g[1] * (0.7 + 0.3 * sin(t * g[2]))
 	Audio.set_tension(not _chasers.is_empty() or police.eta >= 0.0)
+
+
+## Terapkan pengaturan tampilan: zoom kamera, kecerahan, bayangan tepi.
+func _apply_view_settings() -> void:
+	var z := Game.world_zoom()
+	# jangan zoom keluar melebihi ukuran peta (kamera tidak bisa menampilkan di luar batas)
+	var vs := Game.view_size()
+	var min_z := maxf(vs.x / float(grid.w * GridWorld.TILE), vs.y / float(grid.h * GridWorld.TILE))
+	camera.zoom = Vector2.ONE * maxf(z, min_z)
+	var b := float(Game.get_setting("brightness", 1.0))
+	_bright.visible = absf(b - 1.0) > 0.01
+	(_bright.material as ShaderMaterial).set_shader_parameter("brightness", b)
+	_vignette.modulate.a = float(Game.get_setting("vignette", 1.0))
 
 
 func _on_shake(strength: float, duration: float) -> void:

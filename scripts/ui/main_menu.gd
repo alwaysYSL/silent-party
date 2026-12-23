@@ -180,19 +180,9 @@ func show_characters() -> void:
 
 func show_settings() -> void:
 	var root := _page_root()
-	var box := VBoxContainer.new()
-	var title := UIKit.label(tr("SETTINGS"), 16, UIKit.PINK, 2)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(title)
-	var loc: String = Game.get_setting("locale", "en")
-	box.add_child(UIKit.button("%s: %s" % [tr("LANGUAGE"), "ENGLISH" if loc == "en" else "INDONESIA"], _toggle_locale, 240))
-	var vib: bool = Game.get_setting("vibration", true)
-	box.add_child(UIKit.button("%s: %s" % [tr("VIBRATION"), tr("ON") if vib else tr("OFF")], _toggle_vibration, 240))
-	for key in ["music", "sfx"]:
-		var v: float = Game.get_setting(key, 1.0)
-		box.add_child(UIKit.button("%s: %d%%" % [tr(key.to_upper()), roundi(v * 100)], _cycle_volume.bind(key), 240))
-	box.add_child(_back_button(show_main))
-	UIKit.centered(root, box)
+	var panel := PanelContainer.new()
+	panel.add_child(SettingsPanel.new(show_main))
+	UIKit.centered(root, panel)
 	_set_page(root)
 
 
@@ -200,26 +190,6 @@ func _select_character(id: String) -> void:
 	Game.save_data["selected_character"] = id
 	Game.save_game()
 	show_characters()
-
-
-func _toggle_locale() -> void:
-	Game.set_setting("locale", "id" if Game.get_setting("locale", "en") == "en" else "en")
-	show_settings()
-
-
-func _toggle_vibration() -> void:
-	Game.set_setting("vibration", not Game.get_setting("vibration", true))
-	Game.vibrate(40)
-	show_settings()
-
-
-func _cycle_volume(key: String) -> void:
-	var nv: float = float(Game.get_setting(key, 1.0)) + 0.2
-	if nv > 1.01:
-		nv = 0.0
-	Game.set_setting(key, snappedf(nv, 0.2))
-	Audio.apply_volumes()
-	show_settings()
 
 
 func _notification(what: int) -> void:

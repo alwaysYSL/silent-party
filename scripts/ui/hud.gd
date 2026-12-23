@@ -18,6 +18,8 @@ var _flash: ColorRect
 var _overlay: Control
 var _pause_btn: TextureButton
 var _top_left: VBoxContainer
+var _fps: Label
+var _fps_t := 0.0
 var _siren_t := 0.0
 var _chase := false
 
@@ -105,6 +107,11 @@ func _ready() -> void:
 	_pause_btn.add_child(pi)
 	root.add_child(_pause_btn)
 
+	_fps = UIKit.label("", 8, Color(0.6, 1, 0.6), 1)
+	root.add_child(_fps)
+	Game.settings_changed.connect(func(_k): _fps.visible = Game.get_setting("show_fps", false))
+	_fps.visible = Game.get_setting("show_fps", false)
+
 	Events.score_changed.connect(_on_score)
 	Events.kills_changed.connect(_on_kills)
 	Events.alert_changed.connect(_on_alert)
@@ -122,6 +129,7 @@ func _layout() -> void:
 	var vs := Game.view_size()
 	_top_left.position = Vector2(8 + m["left"], 4 + m["top"])
 	_pause_btn.position = Vector2(vs.x - 38 - m["right"], 6 + m["top"])
+	_fps.position = Vector2(vs.x - 40 - m["right"], 40 + m["top"])
 	_feed.position = Vector2(vs.x - 210 - m["right"], 40 + m["top"])
 	_feed.size = Vector2(200, 60)
 	_big.position = Vector2(vs.x * 0.5 - 200, vs.y * 0.28)
@@ -129,6 +137,11 @@ func _layout() -> void:
 
 
 func _process(delta: float) -> void:
+	if _fps.visible:
+		_fps_t -= delta
+		if _fps_t <= 0.0:
+			_fps_t = 0.5
+			_fps.text = "%d FPS" % Engine.get_frames_per_second()
 	var eta: float = level.police.eta_left()
 	if eta >= 0.0:
 		_police_label.text = "%s %02d" % [tr("HUD_POLICE_ETA"), ceili(eta)]
@@ -232,9 +245,21 @@ func set_paused(on: bool) -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	box.add_child(UIKit.button(tr("RESUME"), func(): set_paused(false)))
+	box.add_child(UIKit.button(tr("SETTINGS"), show_settings))
 	box.add_child(UIKit.button(tr("RESTART"), Game.restart_level))
 	box.add_child(UIKit.button(tr("MAIN_MENU"), Game.goto_menu))
 	UIKit.centered(_overlay, box)
+
+
+## Pengaturan dari Pause: latar dibuat tipis supaya efek zoom/kecerahan langsung terlihat.
+func show_settings() -> void:
+	_clear_overlay()
+	_overlay = UIKit.overlay(0.35)
+	_overlay.theme = UIKit.theme()
+	add_child(_overlay)
+	var panel := PanelContainer.new()
+	panel.add_child(SettingsPanel.new(func(): set_paused(true)))
+	UIKit.centered(_overlay, panel)
 
 
 func show_game_over(reason: String) -> void:

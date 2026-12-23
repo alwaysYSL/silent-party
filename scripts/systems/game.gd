@@ -124,7 +124,7 @@ func _setup_input() -> void:
 func _default_save() -> Dictionary:
 	return {
 		"version": SAVE_VERSION,
-		"settings": {"locale": _default_locale(), "vibration": true, "music": 0.8, "sfx": 1.0},
+		"settings": default_settings(),
 		"levels": {},             # id -> {best_score, stars, ghost}
 		"selected_character": "drifter",
 		"total_kills": 0,
@@ -157,6 +157,32 @@ func save_game() -> void:
 	DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(SAVE_PATH))
 
 
+signal settings_changed(key: String)
+
+
+## Nilai bawaan semua pengaturan (juga dipakai tombol RESET).
+func default_settings() -> Dictionary:
+	return {
+		"locale": _default_locale(), "vibration": true, "music": 0.8, "sfx": 1.0,
+		"zoom": 0.0,          # 0 = otomatis, selain itu ukuran 1 pixel dunia di layar (mis. 4.0 = 4x)
+		"ui_scale": 1.0,      # ukuran tombol & joystick
+		"btn_alpha": 1.0,     # transparansi tombol
+		"joy_fixed": false,   # joystick tetap di tempat / mengikuti jari
+		"brightness": 1.0,    # kecerahan (gamma)
+		"vignette": 1.0,      # bayangan tepi layar
+		"show_fps": false,
+	}
+
+
+func reset_settings() -> void:
+	var loc: String = get_setting("locale", _default_locale())
+	save_data["settings"] = default_settings()
+	save_data["settings"]["locale"] = loc
+	save_game()
+	for k in save_data["settings"]:
+		settings_changed.emit(k)
+
+
 func get_setting(key: String, default: Variant = null) -> Variant:
 	return save_data["settings"].get(key, default)
 
@@ -166,6 +192,7 @@ func set_setting(key: String, value: Variant) -> void:
 	if key == "locale":
 		TranslationServer.set_locale(value)
 	save_game()
+	settings_changed.emit(key)
 
 
 func level_record(id: String) -> Dictionary:
@@ -292,15 +319,28 @@ static func compute_view(win: Vector2) -> Dictionary:
 	return {"scale": s, "size": Vector2i(ceili(win.x / s), ceili(win.y / s))}
 
 
+var ui_scale := 1          # skala bulat UI saat ini (pixel layar per pixel UI)
+
+
+## Faktor zoom Camera2D supaya 1 pixel dunia = `zoom` pixel layar (pengaturan ZOOM).
+## Mode canvas_items: UI tetap di ui_scale, dunia bisa di-zoom bebas tanpa mengubah UI.
+func world_zoom() -> float:
+	var z: float = float(get_setting("zoom", 0.0))
+	if z <= 0.0:
+		return 1.0
+	return z / float(ui_scale)
+
+
 func _apply_scaling() -> void:
 	var win := Vector2(DisplayServer.window_get_size())
 	if win.x <= 0 or win.y <= 0:
 		return
 	var v := compute_view(win)
+	ui_scale = v["scale"]
 	var root := get_tree().root
 	if root.content_scale_size == v["size"]:
 		return
-	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	root.content_scale_size = v["size"]

@@ -29,6 +29,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var cam: Camera2D = level.camera
 	var vs: Vector2 = Game.view_size()
+	vs /= cam.zoom
 	_view = Rect2(cam.get_screen_center_position() - vs * 0.5, vs).grow(CULL_MARGIN)
 	for n in npcs:
 		if n.dead:
