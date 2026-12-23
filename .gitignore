@@ -1,0 +1,7 @@
+.godot/
+build/
+*.tmp
+__pycache__/
+export_credentials.cfg
+*.keystore
+!tools/keystore/silentparty-debug.keystore
