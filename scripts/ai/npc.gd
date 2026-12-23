@@ -62,6 +62,8 @@ var lost_sight_t := 0.0
 var last_seen := Vector2.ZERO
 var _phase := 0
 var poison_t := 0.0
+var _emote_t := randf_range(2.0, 10.0)   # ikon suasana pesta (not, obrolan, hati)
+var _emote_on := 0.0
 
 # data mayat (NPC yang mati menjadi mayat)
 var death_cause := ""
@@ -204,6 +206,7 @@ func _think_civilian(dt: float) -> void:
 				_enter(S.SUSPICIOUS)
 			else:
 				_idle_behavior(dt)
+				_update_emote(dt)
 		S.SUSPICIOUS:
 			awareness = maxf(0.0, awareness - 6.0 * dt)
 			face_dir(stimulus_pos - position)
@@ -250,6 +253,30 @@ func _think_civilian(dt: float) -> void:
 			poison_t -= dt
 			if poison_t <= 0.0:
 				die("poison")
+
+
+func _update_emote(dt: float) -> void:
+	if _emote_on > 0.0:
+		_emote_on -= dt
+		if _emote_on <= 0.0:
+			show_icon("")
+	_emote_t -= dt
+	if _emote_t > 0.0 or moving:
+		return
+	_emote_t = randf_range(6.0, 16.0)
+	var ic := ""
+	match activity_kind:
+		"dance":
+			ic = "icon_note"
+		"talk":
+			ic = "icon_chat"
+		"drink", "punch":
+			ic = "icon_heart"
+	if kind == Kind.STAFF and home_anim == "dance":
+		ic = "icon_note"
+	if ic != "":
+		show_icon(ic)
+		_emote_on = 1.4
 
 
 func _perceive_civilian(dt: float) -> void:

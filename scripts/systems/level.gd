@@ -198,6 +198,8 @@ func _build_world() -> void:
 		it.use_pos = GridWorld.to_world(grid.nearest_free(front, 2))
 	grid.compute_rooms()
 
+	_scatter_litter()
+
 	# --- slot aktivitas ---
 	for s in data["slots"]:
 		var cells: Array[Vector2i] = []
@@ -254,6 +256,46 @@ func _build_world() -> void:
 
 
 const WALL_CHARS := ["#", "O"]
+
+
+## Sampah pesta (gelas, kaleng, botol, piring, konfeti) sebagai decal lantai.
+## Posisi deterministik dari seed level, supaya tampilan sama di setiap retry.
+func _scatter_litter() -> void:
+	var cfg: Dictionary = data.get("litter", {})
+	if cfg.is_empty():
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(cfg.get("seed", 1))
+	var names: Array = []
+	for k in Game.fx_meta:
+		if String(k).begins_with("litter_") and k != "litter_confetti":
+			names.append(k)
+	names.sort()
+	var tdefs: Dictionary = Game.tiles_meta["defs"]
+	var count: int = int(cfg.get("count", 0))
+	var confetti: int = int(cfg.get("dance_confetti", 0))
+	var placed := 0
+	var conf_placed := 0
+	var tries := 0
+	while (placed < count or conf_placed < confetti) and tries < (count + confetti) * 30:
+		tries += 1
+		var c := Vector2i(rng.randi_range(1, grid.w - 2), rng.randi_range(1, grid.h - 2))
+		var ch := grid.char_at(c)
+		if grid.is_solid(c) or ch == "D":
+			continue
+		var p := GridWorld.to_world(c) + Vector2(rng.randf_range(-6, 6), rng.randf_range(-6, 6))
+		if ch == "x":
+			if conf_placed < confetti:
+				fx.add_decal("litter_confetti", p)
+				conf_placed += 1
+			continue
+		if placed >= count:
+			continue
+		var outdoor: bool = tdefs.get(ch, tdefs[" "]).get("outdoor", false)
+		if outdoor and (rng.randf() > 0.12 or ch in ["=", "-", "c"]):
+			continue
+		fx.add_decal(names[rng.randi() % names.size()], p)
+		placed += 1
 
 
 func _is_open(c: Vector2i) -> bool:

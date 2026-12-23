@@ -23,12 +23,12 @@ SPR = os.path.join(ROOT, "assets", "sprites")
 DOCS = os.path.join(ROOT, "docs", "art")
 CELL = 32
 X0 = 11            # kolom kiri template 9 kolom (x 11..19)
-COLS, ROWS = 4, 5
+COLS, ROWS = 4, 6
 
 ANIM_LAYOUT = {
     "walk_down": [0, 0, 4], "walk_side": [0, 0, 4], "walk_up": [1, 0, 4], "dance": [2, 0, 4],
     "drink": [3, 0, 2], "panic": [3, 2, 2], "dead": [4, 0, 1], "sit": [4, 1, 1],
-    "stab_down": [4, 2, 1], "stab_side": [4, 2, 1],
+    "stab": [5, 0, 3],
 }
 
 
@@ -230,7 +230,27 @@ def pose(frame, act):
         else:
             p.update(armR=[(17, 10), (18, 12), (18, 10)], handR=[(18, 9)])
     elif act == "stab":
-        p.update(armR=[(17, 10), (18, 13), (19, 15)], handR=[(19, 16)])
+        # f0 ancang-ancang: pisau diangkat ke atas belakang kepala, badan condong ke belakang
+        # f1 tusukan: badan condong ke depan, lengan lurus ke depan-bawah, kaki depan melangkah
+        # f2 tarik: lengan sedikit kembali, ujung pisau berdarah
+        if frame == 0:
+            p.update(sway=-1, hipL=(13, 21), hipR=(16, 21), kneeL=(13, 23.5), kneeR=(16, 23.5),
+                     ankL=(13, 26), ankR=(16, 26),
+                     armL=[(12, 10), (12, 13), (13, 15)], handL=[(14, 16)],
+                     armR=[(16, 10), (17, 8), (17, 6)], handR=[(17, 5)],
+                     knife=[(17, 4, "h"), (17, 3, "K"), (17, 2, "W"), (17, 1, "k")], sepL=False)
+        elif frame == 1:
+            p.update(sway=1, hipL=(15, 21), hipR=(18, 21), kneeL=(14.5, 23.5), kneeR=(19, 23.5),
+                     ankL=(13.5, 26), ankR=(20, 26),
+                     armL=[(14, 10), (13, 13), (12, 15)], handL=[(12, 16)],
+                     armR=[(18, 10), (20, 11), (22, 12)], handR=[(23, 12)],
+                     knife=[(24, 12, "h"), (25, 12, "K"), (26, 12, "W"), (27, 12, "K"), (28, 12, "k")], sepL=False)
+        else:
+            p.update(sway=1, hipL=(15, 21), hipR=(18, 21), kneeL=(14.5, 23.5), kneeR=(18.5, 23.5),
+                     ankL=(14, 26), ankR=(19, 26),
+                     armL=[(14, 10), (13, 13), (13, 15)], handL=[(13, 16)],
+                     armR=[(18, 10), (20, 12), (21, 14)], handR=[(21, 15)],
+                     knife=[(22, 15, "h"), (23, 16, "K"), (24, 17, "B"), (25, 18, "B")], sepL=False)
     elif act == "sit":
         p.update(bob=3, hipL=(14, 24), hipR=(17, 24), kneeL=(14, 25), kneeR=(17, 25),
                  ankL=(14, 26), ankR=(17, 26),
@@ -259,10 +279,8 @@ def render(spec, frame=0, view="down", act="walk"):
         hx, hy = p["handR"][0]
         put(img, hx - 1, hy, pal["W"])
         put(img, hx - 1, hy + 1, pal["K"])
-    if act == "stab":
-        hx, hy = p["handR"][0]
-        for i in range(1, 4):
-            put(img, hx, hy + i, pal["K"] if i < 3 else pal["k"])
+    for (x, y, k) in p.get("knife", []):
+        put(img, x, y, {"h": (58, 38, 30), "B": (190, 20, 34)}.get(k) or pal[k])
     return img
 
 
@@ -284,7 +302,8 @@ def build_sheet(spec):
         sheet.alpha_composite(render(spec, f, "down", "panic"), ((2 + f) * CELL, CELL * 3))
     sheet.alpha_composite(render_dead(spec), (0, CELL * 4))
     sheet.alpha_composite(render(spec, 0, "down", "sit"), (CELL, CELL * 4))
-    sheet.alpha_composite(render(spec, 0, "down", "stab"), (CELL * 2, CELL * 4))
+    for f in range(3):
+        sheet.alpha_composite(render(spec, f, "down", "stab"), (f * CELL, CELL * 5))
     return sheet
 
 

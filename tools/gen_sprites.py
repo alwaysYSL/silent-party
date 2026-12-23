@@ -216,6 +216,51 @@ def build_fx():
             c.set(round(x0 + (x1 - x0) * i / steps), round(y0 + (y1 - y0) * i / steps), (255, 255, 140))
     frames["spark"] = c
 
+    # ---- sampah pesta (decal lantai) ----
+    def litter(pattern, pal):
+        c = Canvas(len(pattern[0]), len(pattern))
+        for y, row in enumerate(pattern):
+            for x, ch in enumerate(row):
+                if ch != ".":
+                    c.set(x, y, pal[ch])
+        return c
+
+    frames["litter_cup"] = litter([".rrR", "rrrR", "wrrR"], {"r": (200, 40, 50), "R": (140, 24, 34), "w": (240, 240, 240)})
+    frames["litter_cup2"] = litter(["rr", "rr", "RR", "ww"], {"r": (200, 40, 50), "R": (140, 24, 34), "w": (240, 240, 240)})
+    frames["litter_can"] = litter(["sbbbs", "bBBBb"], {"s": (200, 200, 210), "b": (60, 120, 200), "B": (40, 80, 150)})
+    frames["litter_can2"] = litter(["sggs", "gGGg"], {"s": (200, 200, 210), "g": (90, 170, 80), "G": (60, 120, 60)})
+    frames["litter_bottle"] = litter(["..gggg", "GgggggG", "..gggg"], {"g": (60, 140, 80), "G": (40, 90, 50)})
+    frames["litter_bottle2"] = litter(["..bbbb", "Bbbbbbb", "..bbbb"], {"b": (140, 90, 40), "B": (90, 56, 26)})
+    frames["litter_plate"] = litter([".www.", "wwoww", ".www."], {"w": (236, 236, 236), "o": (220, 120, 60)})
+    frames["litter_pizza"] = litter(["yyyy.", "yrryy", "yyryy", ".yyy."], {"y": (230, 180, 80), "r": (200, 60, 40)})
+    frames["litter_chips"] = litter([".y.y", "y.yy", ".yy."], {"y": (240, 200, 70)})
+    frames["litter_napkin"] = litter(["ww.", "www", ".ww"], {"w": (226, 226, 220)})
+    rc = random.Random(99)
+    cf = Canvas(10, 10)
+    for _ in range(9):
+        cf.set(rc.randrange(10), rc.randrange(10), rc.choice([(255, 80, 160), (80, 220, 240), (255, 220, 60), (160, 100, 255)]))
+    frames["litter_confetti"] = cf
+
+    # ---- ikon emote (di atas kepala NPC) ----
+    c = Canvas(7, 9)
+    for (x, y) in ((4, 0), (5, 0), (4, 1), (6, 1), (4, 2), (4, 3), (4, 4), (4, 5), (2, 5), (3, 5), (1, 6), (2, 6),
+                   (3, 6), (2, 7)):
+        c.set(x, y, (255, 120, 210))
+    frames["icon_note"] = c
+    c = Canvas(9, 8)
+    c.rect(0, 0, 8, 5, (240, 240, 245))
+    c.set(1, 6, (240, 240, 245))
+    c.set(1, 7, (240, 240, 245))
+    for x in (2, 4, 6):
+        c.set(x, 3, (60, 60, 80))
+    frames["icon_chat"] = c
+    c = Canvas(7, 6)
+    for (x, y) in ((1, 0), (2, 0), (4, 0), (5, 0), (0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (0, 2), (1, 2),
+                   (2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (2, 4), (3, 4), (4, 4),
+                   (3, 5)):
+        c.set(x, y, (255, 80, 110))
+    frames["icon_heart"] = c
+
     # bayangan karakter
     c = Canvas(14, 5)
     for yy in range(5):
@@ -272,9 +317,13 @@ def build_ui():
                     c.set(x, y, fill)
         return c
 
-    items["joy_base"] = ring(64, 31, 3, (255, 255, 255, 120), (255, 255, 255, 28))
-    items["joy_knob"] = ring(28, 13.5, 3, (255, 255, 255, 220), (255, 64, 160, 150))
+    items["joy_base"] = ring(72, 35, 3, (255, 255, 255, 120), (255, 255, 255, 28))
+    items["joy_knob"] = ring(32, 15.5, 3, (255, 255, 255, 220), (255, 64, 160, 150))
     items["btn"] = ring(44, 21.5, 2, (255, 255, 255, 170), (20, 16, 34, 150))
+    # tombol in-game ukuran besar (radius = setengah ukuran)
+    for nm, sz in (("btn_a", 60), ("btn_i", 48), ("btn_s", 40)):
+        items[nm] = ring(sz, sz / 2 - 0.5, 2, (255, 255, 255, 180), (20, 16, 34, 150))
+        items[nm + "_down"] = ring(sz, sz / 2 - 0.5, 2, (255, 140, 210, 255), (255, 64, 160, 170))
     items["btn_down"] = ring(44, 21.5, 2, (255, 120, 200, 255), (255, 64, 160, 170))
     items["btn_small"] = ring(30, 14.5, 2, (255, 255, 255, 170), (20, 16, 34, 150))
 

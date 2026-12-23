@@ -169,12 +169,12 @@ func _kill(target: NPC) -> void:
 
 
 func _play_stab() -> void:
-	_stab_t = 0.2
-	var side := absf(facing.x) > absf(facing.y)
+	# 3 frame: ancang-ancang -> tusuk -> tarik (sprite 3/4, di-flip saat menghadap kiri)
+	_stab_t = 0.26
 	if absf(facing.x) > 0.3:
 		body.flip_h = facing.x < 0
-	anim = "stab_side" if side else "stab_down"
-	stop_anim()
+	anim = ""
+	play_anim("stab", 12.0, false)
 
 
 # ---------------------------------------------------------------- konteks

@@ -18,6 +18,25 @@ func _ready() -> void:
 	Audio.start_music("music_party")
 	Audio.set_loop("crowd_loop", false)
 	show_main()
+	if Game.autotest and "--ui" in OS.get_cmdline_user_args():
+		_ui_test.call_deferred()
+
+
+## Tes headless: setiap halaman menu harus muat di viewport 480x270.
+func _ui_test() -> void:
+	var fails := 0
+	var vs := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
+	for page in ["show_main", "show_levels", "show_characters", "show_settings"]:
+		call(page)
+		await get_tree().process_frame
+		var box: Control = _page.get_child(0).get_child(0)
+		var need := box.get_combined_minimum_size()
+		var ok := need.x <= vs.x and need.y <= vs.y
+		print(("  [OK]   " if ok else "  [FAIL] ") + "%s butuh %s, layar %s" % [page, str(need), str(vs)])
+		if not ok:
+			fails += 1
+	print("UITEST %s" % ("PASS" if fails == 0 else "FAIL"))
+	get_tree().quit(0 if fails == 0 else 1)
 
 
 func _spawn_dancers() -> void:

@@ -3,7 +3,7 @@
 Game stealth-action top-down 2D pixel art untuk Android (Godot 4.4, GDScript).
 Penyusup bertopeng harus menghabisi semua tamu pesta tanpa ketahuan.
 
-Status: **vertical slice** – 1 level (rumah pesta), 10 target + 1 bouncer, 3 trap
+Status: **vertical slice** – 1 level (rumah pesta), 20 target + 1 bouncer, 3 trap
 (speaker, kompor gas, racun punch), polisi, HUD, menu, save lokal. Lihat `docs/GDD.md`
 dan `docs/ARCHITECTURE.md`.
 
@@ -52,6 +52,7 @@ python tools/preview_level.py house  # pratinjau PNG -> docs/
 godot --headless --import
 godot --headless --fixed-fps 60 res://scenes/level.tscn -- --autotest
 godot --headless --fixed-fps 60 res://scenes/level.tscn -- --autotest --chase
+godot --headless res://scenes/main_menu.tscn -- --autotest --ui   # semua menu muat di 480x270
 
 # 3. build APK (release, armeabi-v7a + arm64-v8a)
 export ANDROID_HOME=/path/android-sdk JAVA_HOME=/path/jdk-17

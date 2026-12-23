@@ -7,7 +7,7 @@ extends Node2D
 ##  - animasi sekali jalan (ledakan, asap): pool Sprite2D.
 ##  - popup teks poin: pool Label.
 
-const MAX_DECALS := 400
+const MAX_DECALS := 600
 const MAX_PARTICLES := 256
 const SPRITE_POOL := 24
 const POPUP_POOL := 10

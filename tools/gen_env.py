@@ -1221,6 +1221,64 @@ def p_floor_lamp():
     return c
 
 
+def p_balloons(rnd):
+    c = C(20, 40)
+    cols = [(240, 60, 130), (60, 200, 230), (250, 210, 70), (150, 100, 240)]
+    pts = [(6, 6), (13, 5), (9, 12), (15, 13)]
+    for i, (x, y) in enumerate(pts):
+        col = cols[(i + rnd.randrange(4)) % 4]
+        seg_x = x
+        for yy in range(y + 4, 38):            # tali
+            if yy % 3 == 0:
+                seg_x += 1 if seg_x < 10 else -1 if seg_x > 10 else 0
+            c.set(seg_x, yy, (200, 200, 210))
+        c.ellipse(x, y, 3.6, 4.4, col)
+        c.ellipse(x - 1, y - 1.5, 1.2, 1.4, shade(col, 1.45))
+        c.set(x, y + 4.5, shade(col, 0.7))
+    c.rect(8, 37, 12, 39, (90, 90, 100))
+    return c
+
+
+def p_streamer(rnd):
+    c = C(32, 10)
+    cols = [(240, 60, 130), (60, 200, 230), (250, 210, 70), (150, 100, 240)]
+    for x in range(32):
+        y = int(2 + 2.5 * math.sin(x / 32 * math.pi * 2)) + 2
+        c.set(x, y, (220, 220, 230))
+    for i, x in enumerate(range(1, 32, 4)):   # bendera segitiga
+        y = int(2 + 2.5 * math.sin(x / 32 * math.pi * 2)) + 2
+        col = cols[i % 4]
+        c.rect(x, y + 1, x + 2, y + 1, col)
+        c.rect(x, y + 2, x + 1, y + 2, col)
+        c.set(x, y + 3, col)
+    return c
+
+
+def p_pizza_box():
+    c = C(12, 12)
+    c.rect(0, 0, 11, 11, (196, 160, 110))
+    c.rect(1, 1, 10, 10, (214, 180, 130))
+    c.ellipse(6, 6, 4.5, 4.5, (226, 170, 80))
+    c.ellipse(6, 6, 3.5, 3.5, (220, 110, 50))
+    for (x, y) in ((4, 5), (7, 4), (6, 8)):
+        c.set(x, y, (150, 40, 40))
+    c.rect(8, 8, 11, 11, (196, 160, 110))
+    return c
+
+
+def p_keg():
+    c = C(16, 22)
+    c.rect(2, 2, 13, 19, (170, 172, 184))
+    c.vline(2, 2, 19, (210, 212, 222))
+    c.vline(13, 2, 19, (120, 122, 134))
+    c.hline(2, 13, 6, (120, 122, 134))
+    c.hline(2, 13, 15, (120, 122, 134))
+    c.rect(6, 0, 9, 2, (60, 60, 70))
+    c.rect(9, 0, 12, 1, (200, 40, 40))
+    c.rect(3, 20, 12, 21, (90, 90, 100))
+    return c
+
+
 def build_props():
     rnd = random.Random(42)
     # name: (canvas, fw, fh, solid, occlude, layer)  layer: "" | "floor" | "wall"
@@ -1276,6 +1334,11 @@ def build_props():
     add("globe_lamp", p_globe_lamp(), 1, 1)
     add("grill", p_grill(), 1, 1)
     add("cart", p_cart(), 3, 1)
+    add("balloons", p_balloons(rnd), 1, 1, solid=False)
+    add("balloons2", p_balloons(rnd), 1, 1, solid=False)
+    add("keg", p_keg(), 1, 1)
+    add("streamer", p_streamer(rnd), 2, 1, solid=False, layer="wall")
+    add("pizza_box", p_pizza_box(), 1, 1, solid=False, layer="floor")
     add("police_car", p_police_car(False), 0, 0, solid=False)
     add("police_car_flash", p_police_car(True), 0, 0, solid=False)
     add("body_bag", p_body_bag(), 0, 0, solid=False, shadow=False)

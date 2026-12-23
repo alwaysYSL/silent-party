@@ -129,23 +129,70 @@ def place_char(vid, tx, ty, anim="walk_down", f=0, flip=False):
     draw.append((py, ch_sprite(vid, anim, f, flip), int(px - 16), int(py - 30)))
 
 
-spots = [(21, 8, "dance", 1), (23, 9, "dance", 3), (25, 7, "dance", 0), (20, 10, "dance", 2), (26, 10, "dance", 1),
-         (29, 9, "drink", 1), (16, 7, "walk_down", 0), (17, 7, "walk_down", 0), (39, 16, "walk_down", 0),
-         (48, 13, "walk_up", 0), (11, 4, "sit", 0), (9, 12, "walk_down", 2), (22, 19, "walk_down", 0),
-         (25, 19, "walk_up", 0), (15, 17, "sit", 0), (38, 4, "sit", 0)]
-for i, (x, y, a, f) in enumerate(spots):
-    place_char(ids[i % len(ids)], x, y, a, f, flip=(i % 3 == 0))
-place_char("dj", 22, 3, "dance", 0)
-place_char("bartender", 30, 7)
-place_char("bouncer", 36, 19, "walk_down", 1)
-place_char("player", 46, 21, "walk_down", 1, flip=True)
-place_char("police", 21, 24, "walk_up", 0)
+# litter (sama dengan level.gd: seed deterministik, distribusi mirip)
+lit = lv.get("litter", {})
+lr = random.Random(lit.get("seed", 1))
+lnames = sorted(k for k in fxm if k.startswith("litter_") and k != "litter_confetti")
+solid_cells = set()
+for p in lv["props"]:
+    m = pm[p[0]]
+    if m["layer"] == "" and m["solid"]:
+        for dy in range(max(1, m["fh"])):
+            for dx in range(max(1, m["fw"])):
+                solid_cells.add((p[1] + dx, p[2] + dy))
+
+
+def fx_img(n):
+    r = fxm[n]
+    return fx.crop((r[0], r[1], r[0] + r[2], r[1] + r[3]))
+
+
+placed = conf = 0
+while placed < lit.get("count", 0) or conf < lit.get("dance_confetti", 0):
+    x, y = lr.randint(1, W - 2), lr.randint(1, H - 2)
+    c = ch(x, y)
+    d = defs.get(c, defs[" "])
+    if d["solid"] or (x, y) in solid_cells or c == "D":
+        continue
+    px, py = x * T + 8 + lr.uniform(-6, 6), y * T + 8 + lr.uniform(-6, 6)
+    if c == "x":
+        if conf < lit.get("dance_confetti", 0):
+            im = fx_img("litter_confetti"); img.alpha_composite(im, (int(px - im.width / 2), int(py - im.height / 2))); conf += 1
+        continue
+    if placed >= lit.get("count", 0) or (d["outdoor"] and (lr.random() > 0.12 or c in "=-c")):
+        continue
+    im = fx_img(lr.choice(lnames)); img.alpha_composite(im, (int(px - im.width / 2), int(py - im.height / 2))); placed += 1
+
+# NPC di slot aktivitas (seperti saat game berjalan)
+rnd = random.Random(3)
+gi = 0
+anims = {"dance": ("dance", None), "drink": ("drink", 1), "punch": ("drink", 0), "sit": ("sit", 0),
+         "toilet": ("sit", 0), "talk": ("walk_down", 0), "smoke": ("walk_down", 0)}
+budget = {"dance": 7, "drink": 3, "sit": 5, "talk": 2, "toilet": 1, "smoke": 1, "punch": 1}
+used = {}
+for sl in lv["slots"]:
+    cells = sl.get("cells") or [[x, y] for y in range(sl["rect"][1], sl["rect"][3] + 1)
+                                for x in range(sl["rect"][0], sl["rect"][2] + 1)]
+    k = sl["kind"]
+    n = min(len(cells), budget[k] if k not in ("talk",) else 2) - used.get(k, 0) if k in ("sit", "dance") else min(len(cells), budget[k])
+    for c in rnd.sample(cells, max(0, n)):
+        a, f = anims[k]
+        oy = 5 / 16 if k in ("sit", "toilet") else 0
+        place_char(ids[gi % len(ids)], c[0], c[1] + oy, a, f if f is not None else rnd.randrange(4), flip=rnd.random() < 0.5)
+        gi += 1
+    used[k] = used.get(k, 0) + max(0, n)
+place_char("dj", 16, 3, "dance", 0)
+place_char("bartender", 21, 6)
+place_char("bouncer", 29, 17, "walk_down", 1)
+place_char("player", 40, 16, "stab", 1)
+place_char(ids[21], 41.3, 16)
+place_char("police", 16, 21.5, "walk_up", 0)
 dead = ch_sprite(ids[20], "dead")
-blood = fx.crop(tuple(fxm["blood_1"][:2]) + (fxm["blood_1"][0] + fxm["blood_1"][2], fxm["blood_1"][1] + fxm["blood_1"][3]))
-img.alpha_composite(blood.resize((24, 24), Image.NEAREST), (32 * T + 4, 13 * T))
-img.alpha_composite(dead, (32 * T - 4, 12 * T - 6))
+blood = fx_img("blood_1")
+img.alpha_composite(blood.resize((24, 24), Image.NEAREST), (23 * T + 2, 10 * T + 6))
+img.alpha_composite(dead, (23 * T - 6, 10 * T - 4))
 car = prop_img("police_car")
-draw.append((28 * T + 16, car, 30 * T, 28 * T + 16 - car.height + 8))
+draw.append((26 * T + 16, car, 22 * T, 26 * T + 16 - car.height + 8))
 
 for _, im, x, y in sorted(draw, key=lambda d: d[0]):
     img.alpha_composite(im, (x, y))
@@ -175,5 +222,55 @@ img = rgb.convert("RGBA")
 img.alpha_composite(vign.resize(img.size, Image.BILINEAR))
 out = S("docs", "preview_%s.png" % lid)
 img.resize((img.width * 2, img.height * 2), Image.NEAREST).save(out)
-img.crop((13 * T, 1 * T, 35 * T, 17 * T)).resize((22 * T * 3, 16 * T * 3), Image.NEAREST).save(S("docs", "preview_%s_zoom.png" % lid))
+# tampilan HP 20:9: kamera 600x270 px dunia (= 2400x1080 layar, skala 4x)
+VW, VH = 600, 270
+cx, cy = 22 * T, 11 * T
+phone = img.crop((cx - VW // 2, cy - VH // 2, cx + VW // 2, cy + VH // 2))
+phone.alpha_composite(vign.resize(phone.size, Image.BILINEAR))
+um = json.load(open(S("assets", "sprites", "ui.json")))
+ui = Image.open(S("assets", "sprites", "ui.png"))
+
+
+def ui_img(n, scale=1):
+    r = um[n]
+    im = ui.crop((r[0], r[1], r[0] + r[2], r[1] + r[3]))
+    return im.resize((im.width * scale, im.height * scale), Image.NEAREST) if scale != 1 else im
+
+
+def put_c(im, cxp, cyp):
+    phone.alpha_composite(im, (int(cxp - im.width / 2), int(cyp - im.height / 2)))
+
+
+R, B = VW - 12, VH - 12
+for tex, icn, (bx, by) in (("btn_a", "ic_knife", (R - 32, B - 32)), ("btn_i", "ic_hand", (R - 100, B - 24)),
+                           ("btn_s", "ic_run", (R - 28, B - 104))):
+    put_c(ui_img(tex), bx, by)
+    put_c(ui_img(icn, 2), bx, by)
+put_c(ui_img("joy_base"), 60, VH - 60)
+put_c(ui_img("joy_knob"), 60, VH - 60)
+font = Image.open(S("assets", "fonts", "pixel.png"))
+fnt = {}
+for line in open(S("assets", "fonts", "pixel.fnt")):
+    if line.startswith("char id="):
+        kv = dict(t.split("=") for t in line.split()[1:])
+        fnt[int(kv["id"])] = [int(kv[k]) for k in ("x", "y", "width", "height", "xadvance")]
+
+
+def text(t, x, y, col, scale=2):
+    for chh in t:
+        g = fnt.get(ord(chh))
+        if not g:
+            continue
+        gl = font.crop((g[0], g[1], g[0] + max(1, g[2]), g[1] + max(1, g[3]))).resize((max(1, g[2]) * scale, max(1, g[3]) * scale), Image.NEAREST)
+        tint = Image.new("RGBA", gl.size, col + (255,))
+        tint.putalpha(gl.split()[3])
+        sh = Image.new("RGBA", gl.size, (18, 12, 30, 255)); sh.putalpha(gl.split()[3])
+        phone.alpha_composite(sh, (x + 1, y + 1)); phone.alpha_composite(tint, (x, y))
+        x += g[4] * scale
+
+
+text("POINTS:", 8, 4, (184, 115, 255)); text("0350", 8 + 7 * 12, 4, (255, 255, 255))
+text("  KILLS:", 8, 20, (255, 64, 160)); text("03/20", 8 + 8 * 12, 20, (255, 255, 255))
+put_c(ui_img("btn_small"), VW - 23, 21); put_c(ui_img("ic_pause"), VW - 23, 21)
+phone.resize((VW * 2, VH * 2), Image.NEAREST).save(S("docs", "preview_%s_phone.png" % lid))
 print(out)
