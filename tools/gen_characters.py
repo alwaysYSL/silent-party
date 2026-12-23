@@ -2,8 +2,9 @@
 """
 SILENT PARTY - generator semua karakter (gaya v2 yang sudah disetujui).
 
-Ciri: tanpa outline, tanpa wajah, kepala 1/5 tinggi, leher terlihat, lengan 1 px dengan
-bayangan pemisah, sabuk kontras, kaki terpisah, sepatu kiri-kanan terpisah.
+Proporsi mengikuti versi yang disetujui (tools/chars_v2.py): figur 25 px, kepala 4x5,
+badan 5 px termasuk lengan (rasio tinggi:lebar 5:1), kaki 1 px bercelah 2 px, sepatu 2x2.
+Tanpa outline, tanpa wajah; lengan belakang dipisah garis gelap; tangan menjorok di pinggul.
 Hanya ada 2 arah: setengah menghadap (3/4, wajah ke kanan; untuk ke kiri di-flip) dan
 belakang. Tidak ada sprite samping penuh.
 
@@ -40,7 +41,7 @@ def palette(s):
     return {
         "H": s["hair"], "h": shade(s["hair"], 1.25), "S": s["skin"], "s": shade(s["skin"], 0.85),
         "L": shade(s["skin"], 1.08), "M": s.get("face", s["skin"]), "m": shade(s.get("face", s["skin"]), 0.85),
-        "T": top, "t": shade(top, 0.62), "D": shade(top, 0.32), "V": s.get("vest", (30, 28, 34)),
+        "T": top, "t": shade(top, 0.86), "D": shade(top, 0.25), "V": s.get("vest", (30, 28, 34)),
         "R": s.get("belt", shade(s["pants"], 0.6)), "P": s["pants"], "p": shade(s["pants"], 0.86),
         "F": s["shoes"], "f": shade(s["shoes"], 1.3), "A": s.get("acc", (40, 40, 46)),
         "a": shade(s.get("acc", (40, 40, 46)), 1.4), "Y": (240, 200, 70), "W": (238, 238, 242),
@@ -49,98 +50,92 @@ def palette(s):
     }
 
 
-# ----------------------------------------------------------------------------- kepala (mulai y=4 kecuali diset)
+# ----------------------------------------------------------------------------- kepala
+# Proporsi = versi yang disetujui (tools/chars_v2.py): kepala 4x5 px di x 14..17, y 4..8,
+# rambut di sisi belakang, kulit wajah di sisi depan, tanpa leher terpisah (kerah V menyambung).
 HEADS = {
-    "short": {"down": ["...hHH...", "..HHHHH..", "..HHSSS..", "..HSSSS..", "...HSSs..", "....Ss..."],
-              "up": ["...hHH...", "..HHHHH..", "..HHHHH..", "..HHHHH..", "...HHHH..", "....Ss..."]},
-    "buzz": {"down": ["...HHH...", "..HHHHH..", "..HSSSS..", "..SSSSS..", "...SSSs..", "....Ss..."],
-             "up": ["...HHH...", "..HHHHH..", "..HHHHH..", "..HHHHH..", "...SSSs..", "....Ss..."]},
-    "bald": {"down": ["...LSS...", "..LSSSs..", "..SSSSs..", "..SSSSs..", "...SSSs..", "....Ss..."],
-             "up": ["...LSS...", "..LSSSs..", "..SSSSs..", "..SSSSs..", "...SSSs..", "....Ss..."]},
-    "long": {"down": ["...hHHH..", "..HHHHHH.", "..HHSSSH.", "..HSSSSH.", "..HHSSsH.", "..HH.SsH.",
-                      "..HH...H.", "..HH....."],
-             "up": ["...hHHH..", "..HHHHHH.", "..HHHHHH.", "..HHHHHH.", "..HHHHHH.", "..HHHHHH.",
-                    "..HHHHHH.", "...HHHH.."]},
-    "bob": {"down": ["...hHHH..", "..HHHHHH.", "..HHSSSH.", "..HSSSSH.", "..HHSSsH.", "....Ss..."],
-            "up": ["...hHHH..", "..HHHHHH.", "..HHHHHH.", "..HHHHHH.", "..HHHHHH.", "....Ss..."]},
-    "bun": {"y": 2, "down": ["...HH....", "..HhH....", "...hHH...", "..HHHHH..", "..HHSSS..", "..HSSSS..",
-                             "...HSSs..", "....Ss..."],
-            "up": ["....HH...", "...HhHH..", "...hHH...", "..HHHHH..", "..HHHHH..", "..HHHHH..",
-                   "...HHHH..", "....Ss..."]},
-    "ponytail": {"down": ["...hHH...", "..HHHHH..", "..HHSSS..", ".HHSSSS..", ".H.HSSs..", ".H..Ss...", "........."],
-                 "up": ["...hHH...", "..HHHHH..", "..HHHHH..", "..HHHHH..", "...HHHH..", "....HH...",
-                        "....HH...", ".....H..."]},
-    "afro": {"y": 2, "down": ["...HHH...", "..HHHHH..", ".HHHhHHH.", ".HHHHHHH.", ".HHHSSSH.", "..HSSSS..",
-                              "...HSSs..", "....Ss..."],
-             "up": ["...HHH...", "..HHHHH..", ".HHHhHHH.", ".HHHHHHH.", ".HHHHHHH.", "..HHHHH..",
-                    "...HHHs..", "....Ss..."]},
-    "hood": {"down": ["...TTT...", "..TTTTT..", "..TTMMM..", "..TMMMM..", "..TTMMm..", "...TTT..."],
-             "up": ["...TTT...", "..TTTTT..", "..TTTTT..", "..TTTTT..", "..TTTTT..", "...TTT..."]},
-    "cap": {"down": ["...CCC...", "..CCCCCc.", "..HSSSS..", "..HSSSS..", "...HSSs..", "....Ss..."],
-            "up": ["...CCC...", "..CCCCC..", "..HHHHH..", "..HHHHH..", "...HHHH..", "....Ss..."]},
-    "headphones": {"down": ["..AaAA...", "..AHHHA..", "..AHSSA..", "..HSSSS..", "...HSSs..", "....Ss..."],
-                   "up": ["..AaAA...", "..AHHHA..", "..AHHHA..", "..HHHHH..", "...HHHH..", "....Ss..."]},
-    "partyhat": {"y": 1, "down": ["....a....", "....A....", "...AaA...", "...hHH...", "..HHHHH..", "..HHSSS..",
-                                  "..HSSSS..", "...HSSs..", "....Ss..."],
-                 "up": ["....a....", "....A....", "...AaA...", "...hHH...", "..HHHHH..", "..HHHHH..",
-                        "..HHHHH..", "...HHHH..", "....Ss..."]},
+    "short": {"down": ["....hH...", "...HHHH..", "...HHHH..", "...HHSS..", "...HSSs.."],
+              "up": ["....hH...", "...HHHH..", "...HHHH..", "...HHHH..", "....HH..."]},
+    "buzz": {"down": ["....HH...", "...HHHH..", "...HHSS..", "...HSSS..", "...SSSs.."],
+             "up": ["....HH...", "...HHHH..", "...HHHH..", "...HHHH..", "....SS..."]},
+    "bald": {"down": ["....LS...", "...LSSS..", "...SSSS..", "...SSSS..", "...SSSs.."],
+             "up": ["....LS...", "...LSSS..", "...SSSS..", "...SSSS..", "....SS..."]},
+    "long": {"down": ["....hHH..", "...HHHHH.", "...HHHHH.", "...HHSSH.", "...HSSsH.", "...HH..H.", "...HH....",
+                      "...H....."],
+             "up": ["....hHH..", "...HHHHH.", "...HHHHH.", "...HHHHH.", "...HHHHH.", "...HHHHH.", "...HHHH..",
+                    "....HH..."]},
+    "bob": {"down": ["....hHH..", "...HHHHH.", "...HHHHH.", "...HHSSH.", "...HSSsH."],
+            "up": ["....hHH..", "...HHHHH.", "...HHHHH.", "...HHHHH.", "...HHHHH."]},
+    "bun": {"y": 2, "down": ["...HH....", "...hH....", "....hH...", "...HHHH..", "...HHHH..", "...HHSS..",
+                             "...HSSs.."],
+            "up": ["....HH...", "....hH...", "....hH...", "...HHHH..", "...HHHH..", "...HHHH..", "....HH..."]},
+    "ponytail": {"down": ["....hH...", "...HHHH..", "..HHHHH..", "..HHHSS..", "..H.HSs.."],
+                 "up": ["....hH...", "...HHHH..", "...HHHH..", "...HHHH..", "....HH...", "....H....", "....H...."]},
+    "afro": {"y": 3, "down": ["...HHH...", "..HHHHH..", "..HHHhHH.", "..HHHHHH.", "..HHHSS..", "...HSSs.."],
+             "up": ["...HHH...", "..HHHHH..", "..HHHhHH.", "..HHHHHH.", "..HHHHHH.", "...HHHH.."]},
+    "hood": {"down": ["....TT...", "...TTTT..", "..TTTTT..", "..TTTMM..", "..TTMMm.."],
+             "up": ["....TT...", "...TTTT..", "..TTTTT..", "..TTTTT..", "...TTTT.."]},
+    "cap": {"down": ["....CC...", "...CCCCc.", "...HHSS..", "...HSSS..", "...HSSs.."],
+            "up": ["....CC...", "...CCCC..", "...HHHH..", "...HHHH..", "....HH..."]},
+    "headphones": {"down": ["....AA...", "...AHHA..", "...AHSA..", "...HHSS..", "...HSSs.."],
+                   "up": ["....AA...", "...AHHA..", "...AHHA..", "...HHHH..", "....HH..."]},
+    "partyhat": {"y": 1, "down": ["....a....", "....A....", "...AaA...", "....hH...", "...HHHH..", "...HHHH..",
+                                  "...HHSS..", "...HSSs.."],
+                 "up": ["....a....", "....A....", "...AaA...", "....hH...", "...HHHH..", "...HHHH..",
+                        "...HHHH..", "....HH..."]},
 }
 
 
 def torso_rows(spec, view):
-    """Badan 9 kolom x 8 baris (y 10..17), lengan tidak termasuk."""
-    rows = [list("..TTTTT..") for _ in range(6)] + [list("..RRRRR.."), list("..PPPPp..")]
-    for y in range(1, 6):
-        rows[y][2] = "D"            # bayangan pemisah lengan kiri
+    """Badan 9 kolom x 13 baris (y 9..21): bahu+kerah 2, baju 5, sabuk 1, pinggul 4, selangkangan 1.
+    Badan inti x 14..16 (lengan x 13 & x 17 digambar terpisah)."""
     style = spec.get("top_style", "v")
+    bottom = spec.get("bottom", "pants")
+    rows = [list("...TTTT.."), list("...TTT...")] + [list("...TTT...") for _ in range(5)] + \
+        [list("...RRR...")] + [list("...PPPP..") for _ in range(4)] + [list("...Pp.P..")]
+    if view == "up":
+        rows[12] = list("...P.pP..")
     if style == "shirtless":
-        for y in range(6):
-            for x in range(2, 7):
-                rows[y][x] = "S"
-            rows[y][6] = "s"
-        for y in range(1, 6):
-            rows[y][2] = "s"
-        if view == "down":
-            rows[2][4] = "s"
+        for y in range(7):
+            for x in range(3, 7):
+                if rows[y][x] == "T":
+                    rows[y][x] = "S"
+            rows[y][5] = "s" if y > 1 else rows[y][5]
     if not spec.get("belt_on", True):
-        rows[6] = list("..PPPPp..") if style != "dress" else list("..TTTTT..")
+        rows[7] = list("...PPP...") if style != "dress" else list("...TTT...")
     if view == "down":
-        if style == "v":
-            rows[0][4] = rows[1][4] = "S"
+        if style in ("v", "dress"):
+            rows[0][5] = rows[1][5] = "S"
         elif style == "crew":
-            rows[0][4] = "S"
+            rows[0][5] = "S"
         elif style == "tank":
-            rows[0][2] = rows[0][6] = "S"
-            rows[0][4] = rows[1][4] = "S"
+            rows[0][5] = rows[1][5] = "S"
+            rows[0][6] = "S"
         elif style == "vest":
-            rows[0][4] = "W"
-            rows[1][4] = "R"
-            for y in range(1, 6):
-                rows[y][2] = rows[y][3] = "V"
-                rows[y][5] = rows[y][6] = "V"
+            rows[0][5] = "W"
+            rows[1][5] = "R"
+            for y in range(1, 7):
+                rows[y][3] = "V"
         elif style == "uniform":
-            rows[0][4] = "S"
-            rows[2][3] = "Y"
-            rows[3][5] = "t"
+            rows[0][5] = "S"
+            rows[2][4] = "Y"
         elif style == "hoodie":
-            rows[3][3] = rows[3][4] = rows[3][5] = "t"
-            rows[1][4] = "W"
-        elif style == "dress":
-            rows[0][2] = rows[0][6] = "S"
-            rows[0][4] = "S"
+            rows[1][5] = "W"
+            rows[4][3] = rows[4][4] = rows[4][5] = "t"
         if spec.get("logo") and style in ("crew", "v", "tank"):
             rows[3][4] = rows[3][5] = "G"
-    if style == "dress":
-        rows[6] = list("..TTTTT..")
-        rows[7] = list("..TTTTt..")
+    # rok / gaun: pinggul melebar 1 px dan menutup paha; kaki di bawahnya kulit
+    if style == "dress" or bottom == "skirt":
+        c = "T" if style == "dress" else "P"
+        sh = "t" if c == "T" else "p"
+        if style == "dress":
+            rows[7] = list("...TTT...")
+        rows[8] = list("...%s%s%s%s.." % (c, c, c, c))
+        rows[9] = list("..%s%s%s%s%s.." % (c, c, c, c, c))
+        rows[10] = list("..%s%s%s%s%s.." % (c, c, c, c, sh))
+        rows[11] = list("..%s%s%s%s%s.." % (sh, sh, sh, sh, sh))
+        rows[12] = list(".........")
     return ["".join(r) for r in rows]
-
-
-def skirt_rows(spec):
-    """Rok/gaun di atas paha (y 17..21)."""
-    c = "T" if spec.get("top_style") == "dress" else "P"
-    sh = "t" if c == "T" else "p"
-    return [f"..{c*5}..", f".{c*6}{sh}.", f".{c*6}{sh}.", f".{c*6}{sh}.", f".{sh*7}."]
 
 
 # ----------------------------------------------------------------------------- primitif
@@ -166,29 +161,26 @@ def seg(img, a, b, fn):
         fn(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)
 
 
-def leg(img, hip, knee, ankle, pal, spec, flat=True, toe=1):
+def leg(img, hip, knee, ankle, pal, spec):
+    """Kaki 1 px + sepatu 2x2 (mengarah ke kanan)."""
     bottom = spec.get("bottom", "pants")
+    if spec.get("top_style") == "dress":
+        bottom = "skirt"
     thigh = pal["P"] if bottom in ("pants", "shorts") else pal["S"]
-    thigh_s = pal["p"] if bottom in ("pants", "shorts") else pal["s"]
     shin = pal["P"] if bottom == "pants" else pal["S"]
-    shin_s = pal["p"] if bottom == "pants" else pal["s"]
-    seg(img, hip, knee, lambda x, y: (put(img, x, y, thigh), put(img, x + 1, y, thigh if flat else thigh_s)))
-    seg(img, knee, ankle, lambda x, y: (put(img, x, y, shin), put(img, x + 1, y, shin if flat else shin_s)))
+    seg(img, hip, knee, lambda x, y: put(img, x, y, thigh))
+    seg(img, knee, ankle, lambda x, y: put(img, x, y, shin))
     ax, ay = int(math.floor(ankle[0])), int(math.floor(ankle[1]))
-    put(img, ax, ay + 1, pal["f"])
-    put(img, ax + 1, ay + 1, pal["F"])
+    put(img, ax, ay + 1, pal["F"])
+    put(img, ax + 1, ay + 1, pal["f"])
     put(img, ax, ay + 2, pal["F"])
     put(img, ax + 1, ay + 2, pal["F"])
-    if toe:
-        put(img, ax + (2 if toe > 0 else -1), ay + 2, pal["F"])
 
 
 def arm(img, pts, hand, pal, spec, dark=False):
     sleeve = spec.get("sleeve", "long")
-    tc = pal["t"] if dark else pal["T"]
-    sc = pal["s"] if dark else pal["S"]
-    if spec.get("top_style") == "vest":
-        tc = shade(pal["T"], 0.85) if dark else pal["T"]
+    tc = pal["t2"] if dark else pal["T"]
+    sc = pal["S"]
     sh, el, wr = pts
     if sleeve == "none":
         seg(img, sh, el, lambda x, y: put(img, x, y, sc))
@@ -203,66 +195,66 @@ def arm(img, pts, hand, pal, spec, dark=False):
         put(img, x, y, sc)
 
 
-# ----------------------------------------------------------------------------- pose
+# ----------------------------------------------------------------------------- pose (sama dengan versi disetujui)
 def pose(frame, act):
-    p = {"bob": 0, "sway": 0,
-         "hipL": (13, 18), "hipR": (16, 18), "kneeL": (13, 22.5), "kneeR": (16, 22.5),
-         "ankL": (13, 26), "ankR": (16, 26),
-         "armL": [(12, 11), (12, 13.5), (12, 16)], "handL": [(12, 17), (11, 17), (11, 18)],
-         "armR": [(18, 11), (18, 13.5), (18, 16)], "handR": [(18, 17), (19, 17), (19, 18)]}
+    p = {"bob": 0, "sway": 0, "sepL": True,
+         "hipL": (14, 21), "hipR": (17, 21), "kneeL": (14, 23.5), "kneeR": (17, 23.5),
+         "ankL": (14, 26), "ankR": (17, 26),
+         "armL": [(13, 10), (13, 13), (13, 16)], "handL": [(13, 17), (13, 18), (12, 18)],
+         "armR": [(17, 10), (17, 13), (17, 16)], "handR": [(18, 16), (18, 17)]}
     if act == "walk":
         if frame == 1:
-            p.update(kneeR=(16, 22), ankR=(16, 25), handL=[(12, 17), (12, 18)],
-                     armR=[(18, 11), (18, 13), (18, 15)], handR=[(18, 16)])
+            p.update(kneeR=(17, 23), ankR=(17, 25),
+                     armR=[(17, 10), (17, 13), (17, 15)], handR=[(18, 15), (18, 16)])
         elif frame == 3:
-            p.update(kneeL=(13, 22), ankL=(13, 25), armL=[(12, 11), (12, 13), (12, 15)], handL=[(12, 16)],
-                     handR=[(18, 17), (18, 18)])
-        else:
-            p.update(handL=[(12, 17)], handR=[(18, 17)])
+            p.update(kneeL=(14, 23), ankL=(14, 25),
+                     armL=[(13, 10), (13, 13), (13, 15)], handL=[(13, 16), (12, 17)])
     elif act == "dance":
         sw = [0, 1, 0, -1][frame]
         b = [0, 1, 0, 1][frame]
-        p.update(bob=b, sway=sw, hipL=(13 + sw, 18 + b), hipR=(16 + sw, 18 + b),
-                 kneeL=(13 + sw * 0.5, 22.5 + b * 0.5), kneeR=(16 + sw * 0.5, 22.5 + b * 0.5))
-        up_l = [(12 + sw, 11 + b), (11 + sw, 8 + b), (11 + sw, 6 + b)], [(11 + sw, 5 + b)]
-        up_r = [(18 + sw, 11 + b), (19 + sw, 8 + b), (19 + sw, 6 + b)], [(19 + sw, 5 + b)]
-        dn_l = [(12 + sw, 11 + b), (11 + sw, 13.5 + b), (11 + sw, 15 + b)], [(10 + sw, 16 + b)]
-        dn_r = [(18 + sw, 11 + b), (19 + sw, 13.5 + b), (19 + sw, 15 + b)], [(20 + sw, 16 + b)]
+        p.update(bob=b, sway=sw, hipL=(14 + sw, 21 + b), hipR=(17 + sw, 21 + b),
+                 kneeL=(14 + sw * 0.5, 23.5 + b * 0.5), kneeR=(17 + sw * 0.5, 23.5 + b * 0.5), sepL=False)
+        up_l = [(13 + sw, 10 + b), (12 + sw, 8 + b), (12 + sw, 4 + b)], [(12 + sw, 3 + b)]
+        up_r = [(17 + sw, 10 + b), (18 + sw, 8 + b), (18 + sw, 4 + b)], [(18 + sw, 3 + b)]
+        dn_l = [(13 + sw, 10 + b), (12 + sw, 13 + b), (12 + sw, 15 + b)], [(11 + sw, 16 + b)]
+        dn_r = [(17 + sw, 10 + b), (18 + sw, 13 + b), (18 + sw, 15 + b)], [(19 + sw, 16 + b)]
         L, R = {0: (up_l, up_r), 1: (up_l, dn_r), 2: (up_l, up_r), 3: (dn_l, up_r)}[frame]
         (p["armL"], p["handL"]), (p["armR"], p["handR"]) = L, R
     elif act == "panic":
         o = frame
-        p.update(armL=[(12, 11), (11, 8 + o), (11, 6 + o)], handL=[(11, 5 + o)],
-                 armR=[(18, 11), (19, 9 - o), (19, 7 - o)], handR=[(19, 6 - o)])
+        p.update(armL=[(13, 10), (12, 8 + o), (12, 4 + o)], handL=[(12, 3 + o)],
+                 armR=[(17, 10), (18, 9 - o), (18, 5 - o)], handR=[(18, 4 - o)], sepL=False)
     elif act == "drink":
-        p.update(armR=[(18, 11), (19, 13), (18, 15)], handR=[(17, 15)]) if frame == 0 else \
-            p.update(armR=[(18, 11), (19, 12), (18, 10)], handR=[(17, 9)])
+        if frame == 0:
+            p.update(armR=[(17, 10), (18, 13), (18, 15)], handR=[(17, 15)])
+        else:
+            p.update(armR=[(17, 10), (18, 12), (18, 10)], handR=[(18, 9)])
     elif act == "stab":
-        p.update(armR=[(18, 11), (19, 13), (20, 15)], handR=[(21, 15)])
+        p.update(armR=[(17, 10), (18, 13), (19, 15)], handR=[(19, 16)])
     elif act == "sit":
-        b = 3
-        p.update(bob=b, hipL=(13, 21), hipR=(16, 21), kneeL=(13, 22.5), kneeR=(16, 22.5),
-                 ankL=(13, 26), ankR=(16, 26),
-                 armL=[(12, 14), (12, 16), (12.5, 18.5)], handL=[(13, 19)],
-                 armR=[(18, 14), (18, 16), (17.5, 18.5)], handR=[(17, 19)])
+        p.update(bob=3, hipL=(14, 24), hipR=(17, 24), kneeL=(14, 25), kneeR=(17, 25),
+                 ankL=(14, 26), ankR=(17, 26),
+                 armL=[(13, 13), (13, 16), (13, 19)], handL=[(14, 20)],
+                 armR=[(17, 13), (17, 16), (17, 19)], handR=[(16, 20)], sepL=False)
     return p
 
 
 def render(spec, frame=0, view="down", act="walk"):
     pal = palette(spec)
+    pal["t2"] = shade(pal["T"], 0.86)
     img = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
     p = pose(frame, act)
     b, sw = p["bob"], p["sway"]
-    leg(img, p["hipL"], p["kneeL"], p["ankL"], pal, spec, toe=-1 if view == "down" else 0)
-    leg(img, p["hipR"], p["kneeR"], p["ankR"], pal, spec, flat=False, toe=1 if view == "down" else 0)
-    bottom = spec.get("bottom", "pants")
-    if spec.get("top_style") == "dress" or bottom == "skirt":
-        stamp(img, skirt_rows(spec), X0 + sw, 17 + b, pal)
-    stamp(img, torso_rows(spec, view), X0 + sw, 10 + b, pal)
+    leg(img, p["hipL"], p["kneeL"], p["ankL"], pal, spec)
+    leg(img, p["hipR"], p["kneeR"], p["ankR"], pal, spec)
+    stamp(img, torso_rows(spec, view), X0 + sw, 9 + b, pal)
     hd = HEADS[spec.get("hair_style", "short")]
+    if p["sepL"]:   # garis gelap di bawah lengan belakang (pemisah lengan-badan)
+        for y in range(13, 17):
+            put(img, 14 + sw, y + b, pal["D"])
+    arm(img, p["armL"], p["handL"], pal, spec, dark=True)
+    arm(img, p["armR"], p["handR"], pal, spec)
     stamp(img, hd[view], X0 + sw, hd.get("y", 4) + b, pal)
-    arm(img, p["armL"], p["handL"], pal, spec)
-    arm(img, p["armR"], p["handR"], pal, spec, dark=True)
     if act == "drink":
         hx, hy = p["handR"][0]
         put(img, hx - 1, hy, pal["W"])
@@ -270,7 +262,7 @@ def render(spec, frame=0, view="down", act="walk"):
     if act == "stab":
         hx, hy = p["handR"][0]
         for i in range(1, 4):
-            put(img, hx + 1, hy + i - 1, pal["K"] if i < 3 else pal["k"])
+            put(img, hx, hy + i, pal["K"] if i < 3 else pal["k"])
     return img
 
 
