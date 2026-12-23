@@ -1,0 +1,155 @@
+{
+ "size": 16,
+ "per_row": 8,
+ "count": 28,
+ "wall_front": 27,
+ "defs": {
+  ".": {
+   "name": "wood",
+   "variants": [
+    0,
+    1,
+    2
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  ",": {
+   "name": "kitchen",
+   "variants": [
+    3
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  ":": {
+   "name": "bath",
+   "variants": [
+    4
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  "~": {
+   "name": "rug",
+   "variants": [
+    5,
+    6
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  "+": {
+   "name": "bedroom",
+   "variants": [
+    7,
+    8
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  "\"": {
+   "name": "grass",
+   "variants": [
+    9,
+    10,
+    11
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  "=": {
+   "name": "road",
+   "variants": [
+    12,
+    13
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  "-": {
+   "name": "road_line",
+   "variants": [
+    14
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  "_": {
+   "name": "sidewalk",
+   "variants": [
+    15,
+    16
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  "x": {
+   "name": "dancefloor",
+   "variants": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  "D": {
+   "name": "door",
+   "variants": [
+    21
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true
+  },
+  "w": {
+   "name": "water",
+   "variants": [
+    22,
+    23
+   ],
+   "solid": true,
+   "occlude": false,
+   "floor": false
+  },
+  "#": {
+   "name": "wall",
+   "variants": [
+    24
+   ],
+   "solid": true,
+   "occlude": true,
+   "floor": false
+  },
+  "f": {
+   "name": "fence",
+   "variants": [
+    25
+   ],
+   "solid": true,
+   "occlude": false,
+   "floor": false
+  },
+  " ": {
+   "name": "void",
+   "variants": [
+    26
+   ],
+   "solid": true,
+   "occlude": false,
+   "floor": false
+  }
+ }
+}

@@ -1,0 +1,470 @@
+{
+ "sofa_h": {
+  "rect": [
+   0,
+   0,
+   32,
+   22
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": false,
+  "occlude": false
+ },
+ "sofa_h_red": {
+  "rect": [
+   33,
+   0,
+   32,
+   22
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": false,
+  "occlude": false
+ },
+ "sofa_v": {
+  "rect": [
+   66,
+   0,
+   18,
+   34
+  ],
+  "fw": 1,
+  "fh": 2,
+  "solid": false,
+  "occlude": false
+ },
+ "armchair": {
+  "rect": [
+   85,
+   0,
+   16,
+   18
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": false,
+  "occlude": false
+ },
+ "coffee_table": {
+  "rect": [
+   102,
+   0,
+   32,
+   18
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "tv": {
+  "rect": [
+   135,
+   0,
+   32,
+   26
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "bookshelf": {
+  "rect": [
+   168,
+   0,
+   32,
+   30
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": true
+ },
+ "plant": {
+  "rect": [
+   201,
+   0,
+   16,
+   24
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "bar_counter": {
+  "rect": [
+   0,
+   35,
+   48,
+   26
+  ],
+  "fw": 3,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "punch_bowl": {
+  "rect": [
+   49,
+   35,
+   16,
+   20
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "punch_bowl_poison": {
+  "rect": [
+   66,
+   35,
+   16,
+   20
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "fridge": {
+  "rect": [
+   83,
+   35,
+   16,
+   30
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": true
+ },
+ "stove": {
+  "rect": [
+   100,
+   35,
+   16,
+   20
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "stove_on": {
+  "rect": [
+   117,
+   35,
+   16,
+   20
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "counter": {
+  "rect": [
+   134,
+   35,
+   16,
+   20
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "sink": {
+  "rect": [
+   151,
+   35,
+   16,
+   20
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "dining_table": {
+  "rect": [
+   168,
+   35,
+   32,
+   28
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "toilet": {
+  "rect": [
+   201,
+   35,
+   16,
+   18
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "bathtub": {
+  "rect": [
+   218,
+   35,
+   32,
+   18
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "bath_sink": {
+  "rect": [
+   0,
+   66,
+   16,
+   18
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "bed": {
+  "rect": [
+   17,
+   66,
+   32,
+   34
+  ],
+  "fw": 2,
+  "fh": 2,
+  "solid": false,
+  "occlude": false
+ },
+ "nightstand": {
+  "rect": [
+   50,
+   66,
+   16,
+   20
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "wardrobe": {
+  "rect": [
+   67,
+   66,
+   16,
+   30
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": true
+ },
+ "closet": {
+  "rect": [
+   84,
+   66,
+   32,
+   30
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": true
+ },
+ "closet_open": {
+  "rect": [
+   117,
+   66,
+   32,
+   30
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": true
+ },
+ "dj_booth": {
+  "rect": [
+   150,
+   66,
+   32,
+   22
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "speaker": {
+  "rect": [
+   183,
+   66,
+   16,
+   30
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": true
+ },
+ "speaker_broken": {
+  "rect": [
+   200,
+   66,
+   16,
+   30
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": true
+ },
+ "phone": {
+  "rect": [
+   217,
+   66,
+   16,
+   22
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "dumpster": {
+  "rect": [
+   0,
+   101,
+   32,
+   24
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "dumpster_open": {
+  "rect": [
+   33,
+   101,
+   32,
+   24
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "tree": {
+  "rect": [
+   66,
+   101,
+   40,
+   44
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": true
+ },
+ "bush": {
+  "rect": [
+   107,
+   101,
+   16,
+   16
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "lamp_post": {
+  "rect": [
+   124,
+   101,
+   16,
+   36
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "grill": {
+  "rect": [
+   141,
+   101,
+   16,
+   20
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false
+ },
+ "police_car": {
+  "rect": [
+   158,
+   101,
+   56,
+   30
+  ],
+  "fw": 0,
+  "fh": 0,
+  "solid": false,
+  "occlude": false
+ },
+ "police_car_flash": {
+  "rect": [
+   0,
+   146,
+   56,
+   30
+  ],
+  "fw": 0,
+  "fh": 0,
+  "solid": false,
+  "occlude": false
+ },
+ "body_bag": {
+  "rect": [
+   57,
+   146,
+   24,
+   12
+  ],
+  "fw": 0,
+  "fh": 0,
+  "solid": false,
+  "occlude": false
+ },
+ "puddle": {
+  "rect": [
+   82,
+   146,
+   32,
+   16
+  ],
+  "fw": 0,
+  "fh": 0,
+  "solid": false,
+  "occlude": false
+ }
+}
