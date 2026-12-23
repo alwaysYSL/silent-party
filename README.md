@@ -2,4 +2,4 @@
 
 Unduh `silent-party.apk` lalu install di Android.
 
-- v0.1.0 (vertical slice) dari commit 0632d05
+- v0.2.0: visual baru (karakter v2, lingkungan detail, cahaya) dari commit a405168
