@@ -1,0 +1,14 @@
+{
+ "characters": [
+  {"id": "drifter", "name_key": "CH_DRIFTER", "desc_key": "CH_DRIFTER_D", "variant": "player", "unlock_stars": 0, "stats": {}},
+  {"id": "ninja", "name_key": "CH_NINJA", "desc_key": "CH_NINJA_D", "variant": "player", "unlock_stars": 3, "stats": {"noise_mult": 0.4, "attack_cooldown": 0.9}},
+  {"id": "cleaner", "name_key": "CH_CLEANER", "desc_key": "CH_CLEANER_D", "variant": "player", "unlock_stars": 5, "stats": {"drag_mult": 1.0, "no_drag_blood": true}},
+  {"id": "psycho", "name_key": "CH_PSYCHO", "desc_key": "CH_PSYCHO_D", "variant": "player", "unlock_stars": 7, "stats": {"stamina": 6.0}},
+  {"id": "chef", "name_key": "CH_CHEF", "desc_key": "CH_CHEF_D", "variant": "player", "unlock_stars": 9, "stats": {"poison_delay": 1.0}},
+  {"id": "electrician", "name_key": "CH_ELECTRICIAN", "desc_key": "CH_ELECTRICIAN_D", "variant": "player", "unlock_stars": 11, "stats": {"work_mult": 0.5}},
+  {"id": "chameleon", "name_key": "CH_CHAMELEON", "desc_key": "CH_CHAMELEON_D", "variant": "player", "unlock_stars": 13, "stats": {"disguises": 4}},
+  {"id": "brute", "name_key": "CH_BRUTE", "desc_key": "CH_BRUTE_D", "variant": "player", "unlock_stars": 15, "stats": {"kill_bouncer": true, "noise_mult": 1.5}},
+  {"id": "shade", "name_key": "CH_SHADE", "desc_key": "CH_SHADE_D", "variant": "player", "unlock_stars": 18, "stats": {"sight_mult": 0.75}},
+  {"id": "magician", "name_key": "CH_MAGICIAN", "desc_key": "CH_MAGICIAN_D", "variant": "player", "unlock_stars": 21, "stats": {"smoke_escape": 1}}
+ ]
+}

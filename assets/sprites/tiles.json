@@ -1,0 +1,311 @@
+{
+ "size": 16,
+ "per_row": 16,
+ "count": 97,
+ "defs": {
+  ".": {
+   "name": "wood",
+   "variants": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": false,
+   "anim": 0
+  },
+  "a": {
+   "name": "parquet",
+   "variants": [
+    4,
+    5
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": false,
+   "anim": 0
+  },
+  ",": {
+   "name": "kitchen",
+   "variants": [
+    6,
+    7
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": false,
+   "anim": 0
+  },
+  ":": {
+   "name": "bath",
+   "variants": [
+    8,
+    9
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": false,
+   "anim": 0
+  },
+  "+": {
+   "name": "bedroom",
+   "variants": [
+    10,
+    11,
+    12
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": false,
+   "anim": 0
+  },
+  "~": {
+   "name": "carpet_red",
+   "variants": [
+    13,
+    14
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": false,
+   "anim": 0
+  },
+  "\"": {
+   "name": "grass",
+   "variants": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": true,
+   "anim": 0
+  },
+  "o": {
+   "name": "stone",
+   "variants": [
+    19,
+    20
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": true,
+   "anim": 0
+  },
+  "_": {
+   "name": "sidewalk",
+   "variants": [
+    21,
+    22,
+    23
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": true,
+   "anim": 0
+  },
+  "c": {
+   "name": "curb",
+   "variants": [
+    24,
+    25
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": true,
+   "anim": 0
+  },
+  "=": {
+   "name": "road",
+   "variants": [
+    26,
+    27,
+    28
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": true,
+   "anim": 0
+  },
+  "-": {
+   "name": "road_line",
+   "variants": [
+    29
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": true,
+   "anim": 0
+  },
+  "x": {
+   "name": "dancefloor",
+   "variants": [
+    30
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": false,
+   "anim": 4
+  },
+  "D": {
+   "name": "door",
+   "variants": [
+    34
+   ],
+   "solid": false,
+   "occlude": false,
+   "floor": true,
+   "outdoor": false,
+   "anim": 0
+  },
+  "w": {
+   "name": "water",
+   "variants": [
+    35,
+    36
+   ],
+   "solid": true,
+   "occlude": false,
+   "floor": false,
+   "outdoor": true,
+   "anim": 0
+  },
+  "f": {
+   "name": "fence",
+   "variants": [
+    37
+   ],
+   "solid": true,
+   "occlude": false,
+   "floor": false,
+   "outdoor": true,
+   "anim": 0
+  },
+  "h": {
+   "name": "hedge",
+   "variants": [
+    38,
+    39
+   ],
+   "solid": true,
+   "occlude": true,
+   "floor": false,
+   "outdoor": true,
+   "anim": 0
+  },
+  " ": {
+   "name": "void",
+   "variants": [
+    40
+   ],
+   "solid": true,
+   "occlude": false,
+   "floor": false,
+   "outdoor": true,
+   "anim": 0
+  },
+  "#": {
+   "name": "wall",
+   "variants": [
+    41
+   ],
+   "solid": true,
+   "occlude": true,
+   "floor": false,
+   "outdoor": false,
+   "anim": 0
+  },
+  "O": {
+   "name": "wall_window",
+   "variants": [
+    41
+   ],
+   "solid": true,
+   "occlude": true,
+   "floor": false,
+   "outdoor": false,
+   "anim": 0
+  }
+ },
+ "wall_top": [
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56
+ ],
+ "wall_face_in": [
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72
+ ],
+ "wall_face_out": [
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88
+ ],
+ "wall_window": 89,
+ "ao": {
+  "n": 90,
+  "w": 91,
+  "e": 92,
+  "nw": 93,
+  "ne": 94,
+  "we": 95,
+  "nwe": 96
+ }
+}

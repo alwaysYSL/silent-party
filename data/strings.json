@@ -1,0 +1,386 @@
+{
+ "LVL_HOUSE": {
+  "en": "HOUSE PARTY",
+  "id": "PESTA RUMAH"
+ },
+ "LVL_HOUSE_DESC": {
+  "en": "A SUBURBAN HOUSE. TOO LOUD. TOO LATE.",
+  "id": "RUMAH PINGGIR KOTA. TERLALU BERISIK. TERLALU LARUT."
+ },
+ "CTX_USE": {
+  "en": "USE",
+  "id": "PAKAI"
+ },
+ "CTX_SABOTAGE": {
+  "en": "SABOTAGE",
+  "id": "SABOTASE"
+ },
+ "CTX_GAS": {
+  "en": "OPEN GAS",
+  "id": "BUKA GAS"
+ },
+ "CTX_POISON": {
+  "en": "POISON",
+  "id": "RACUNI"
+ },
+ "CTX_HIDE": {
+  "en": "HIDE BODY",
+  "id": "SEMBUNYIKAN"
+ },
+ "CTX_FULL": {
+  "en": "FULL",
+  "id": "PENUH"
+ },
+ "CTX_DISGUISE": {
+  "en": "CHANGE CLOTHES",
+  "id": "GANTI BAJU"
+ },
+ "CTX_CUT_PHONE": {
+  "en": "CUT LINE",
+  "id": "PUTUS KABEL"
+ },
+ "CTX_DRAG": {
+  "en": "DRAG BODY",
+  "id": "SERET MAYAT"
+ },
+ "CTX_DROP": {
+  "en": "DROP BODY",
+  "id": "LEPAS MAYAT"
+ },
+ "POP_DISGUISED": {
+  "en": "DISGUISED",
+  "id": "MENYAMAR"
+ },
+ "POP_PHONE_CUT": {
+  "en": "PHONE DEAD",
+  "id": "TELEPON MATI"
+ },
+ "POP_WITNESSED": {
+  "en": "WITNESSED",
+  "id": "TERLIHAT"
+ },
+ "POP_CLEAN": {
+  "en": "CLEAN KILL",
+  "id": "KILL BERSIH"
+ },
+ "POP_ACCIDENT": {
+  "en": "ACCIDENT",
+  "id": "KECELAKAAN"
+ },
+ "POP_HIDDEN": {
+  "en": "HIDDEN",
+  "id": "TERSEMBUNYI"
+ },
+ "FEED_CALLED": {
+  "en": "SOMEONE CALLED THE COPS",
+  "id": "ADA YANG MENELEPON POLISI"
+ },
+ "FEED_POLICE": {
+  "en": "POLICE ARRIVED",
+  "id": "POLISI DATANG"
+ },
+ "HUD_POLICE_ETA": {
+  "en": "POLICE",
+  "id": "POLISI"
+ },
+ "HUD_POLICE_HERE": {
+  "en": "POLICE HERE",
+  "id": "ADA POLISI"
+ },
+ "HUD_CHASE": {
+  "en": "CHASE!",
+  "id": "DIKEJAR!"
+ },
+ "HUD_WANTED": {
+  "en": "DESCRIPTION",
+  "id": "CIRI-CIRI"
+ },
+ "HUD_POINTS": {
+  "en": "POINTS",
+  "id": "POIN"
+ },
+ "HUD_KILLS": {
+  "en": "KILLS",
+  "id": "KILL"
+ },
+ "BIG_POLICE": {
+  "en": "POLICE!",
+  "id": "POLISI!"
+ },
+ "BIG_RUN": {
+  "en": "RUN!",
+  "id": "LARI!"
+ },
+ "PAUSED": {
+  "en": "PAUSED",
+  "id": "JEDA"
+ },
+ "RESUME": {
+  "en": "RESUME",
+  "id": "LANJUT"
+ },
+ "RESTART": {
+  "en": "RESTART",
+  "id": "ULANGI"
+ },
+ "MAIN_MENU": {
+  "en": "MENU",
+  "id": "MENU"
+ },
+ "BUSTED": {
+  "en": "BUSTED",
+  "id": "TERTANGKAP"
+ },
+ "REASON_POLICE": {
+  "en": "THE POLICE GOT YOU",
+  "id": "POLISI MENANGKAPMU"
+ },
+ "REASON_BOUNCER": {
+  "en": "THE BOUNCER TACKLED YOU",
+  "id": "BOUNCER MENJATUHKANMU"
+ },
+ "REASON_FIRE": {
+  "en": "YOU WALKED INTO THE FIRE",
+  "id": "KAMU MASUK KE API"
+ },
+ "REASON_EXPLOSION": {
+  "en": "TOO CLOSE TO THE BLAST",
+  "id": "TERLALU DEKAT LEDAKAN"
+ },
+ "RETRY": {
+  "en": "RETRY",
+  "id": "COBA LAGI"
+ },
+ "PARTY_OVER": {
+  "en": "PARTY OVER",
+  "id": "PESTA USAI"
+ },
+ "RES_CLEAN": {
+  "en": "CLEAN KILLS",
+  "id": "KILL BERSIH"
+ },
+ "RES_WITNESSED": {
+  "en": "WITNESSED KILLS",
+  "id": "KILL TERLIHAT"
+ },
+ "RES_ACCIDENT": {
+  "en": "ACCIDENTS",
+  "id": "KECELAKAAN"
+ },
+ "RES_HIDDEN": {
+  "en": "BODIES HIDDEN",
+  "id": "MAYAT DISEMBUNYIKAN"
+ },
+ "RES_MULTI": {
+  "en": "MULTI-KILLS",
+  "id": "MULTI-KILL"
+ },
+ "RES_KILL_POINTS": {
+  "en": "POINTS",
+  "id": "POIN"
+ },
+ "RES_TIME_BONUS": {
+  "en": "TIME BONUS",
+  "id": "BONUS WAKTU"
+ },
+ "RES_GHOST": {
+  "en": "GHOST BONUS",
+  "id": "BONUS GHOST"
+ },
+ "RES_TOTAL": {
+  "en": "TOTAL",
+  "id": "TOTAL"
+ },
+ "NEW_BEST": {
+  "en": "NEW BEST!",
+  "id": "REKOR BARU!"
+ },
+ "NEXT": {
+  "en": "NEXT",
+  "id": "LANJUT"
+ },
+ "TAGLINE": {
+  "en": "THE PARTY ENDS TONIGHT",
+  "id": "PESTA BERAKHIR MALAM INI"
+ },
+ "PLAY": {
+  "en": "PLAY",
+  "id": "MAIN"
+ },
+ "CHARACTERS": {
+  "en": "CHARACTERS",
+  "id": "KARAKTER"
+ },
+ "SETTINGS": {
+  "en": "SETTINGS",
+  "id": "PENGATURAN"
+ },
+ "TOTAL_STARS": {
+  "en": "STARS",
+  "id": "BINTANG"
+ },
+ "BACK": {
+  "en": "BACK",
+  "id": "KEMBALI"
+ },
+ "SELECT_LEVEL": {
+  "en": "SELECT LEVEL",
+  "id": "PILIH LEVEL"
+ },
+ "BEST": {
+  "en": "BEST",
+  "id": "TERBAIK"
+ },
+ "MORE_SOON": {
+  "en": "MORE PARTIES COMING SOON",
+  "id": "PESTA LAIN SEGERA HADIR"
+ },
+ "LANGUAGE": {
+  "en": "LANGUAGE",
+  "id": "BAHASA"
+ },
+ "VIBRATION": {
+  "en": "VIBRATION",
+  "id": "GETAR"
+ },
+ "ON": {
+  "en": "ON",
+  "id": "NYALA"
+ },
+ "OFF": {
+  "en": "OFF",
+  "id": "MATI"
+ },
+ "MUSIC": {
+  "en": "MUSIC",
+  "id": "MUSIK"
+ },
+ "SFX": {
+  "en": "SOUND",
+  "id": "SUARA"
+ },
+ "CH_DRIFTER": {
+  "en": "DRIFTER",
+  "id": "DRIFTER"
+ },
+ "CH_DRIFTER_D": {
+  "en": "BALANCED. NO TRICKS.",
+  "id": "SEIMBANG. TANPA TRIK."
+ },
+ "CH_NINJA": {
+  "en": "NINJA",
+  "id": "NINJA"
+ },
+ "CH_NINJA_D": {
+  "en": "QUIET KILLS, FAST BLADE",
+  "id": "KILL SENYAP, PISAU CEPAT"
+ },
+ "CH_CLEANER": {
+  "en": "CLEANER",
+  "id": "CLEANER"
+ },
+ "CH_CLEANER_D": {
+  "en": "DRAGS FAST, NO BLOOD",
+  "id": "SERET CEPAT, TANPA DARAH"
+ },
+ "CH_PSYCHO": {
+  "en": "PSYCHO",
+  "id": "PSYCHO"
+ },
+ "CH_PSYCHO_D": {
+  "en": "DOUBLE STAMINA",
+  "id": "STAMINA 2X"
+ },
+ "CH_CHEF": {
+  "en": "CHEF",
+  "id": "KOKI"
+ },
+ "CH_CHEF_D": {
+  "en": "POISON ACTS FAST",
+  "id": "RACUN BEREAKSI CEPAT"
+ },
+ "CH_ELECTRICIAN": {
+  "en": "ELECTRICIAN",
+  "id": "TUKANG LISTRIK"
+ },
+ "CH_ELECTRICIAN_D": {
+  "en": "SABOTAGE 2X FASTER",
+  "id": "SABOTASE 2X LEBIH CEPAT"
+ },
+ "CH_CHAMELEON": {
+  "en": "CHAMELEON",
+  "id": "BUNGLON"
+ },
+ "CH_CHAMELEON_D": {
+  "en": "4 DISGUISES PER PARTY",
+  "id": "4 PENYAMARAN PER PESTA"
+ },
+ "CH_BRUTE": {
+  "en": "BRUTE",
+  "id": "BRUTAL"
+ },
+ "CH_BRUTE_D": {
+  "en": "CAN KILL BOUNCERS. LOUD.",
+  "id": "BISA BUNUH BOUNCER. BERISIK."
+ },
+ "CH_SHADE": {
+  "en": "SHADE",
+  "id": "BAYANGAN"
+ },
+ "CH_SHADE_D": {
+  "en": "HARDER TO SPOT",
+  "id": "SULIT TERLIHAT"
+ },
+ "CH_MAGICIAN": {
+  "en": "MAGICIAN",
+  "id": "PESULAP"
+ },
+ "CH_MAGICIAN_D": {
+  "en": "SMOKE ESCAPE (SOON)",
+  "id": "KABUR ASAP (SEGERA)"
+ },
+ "SET_ZOOM": {
+  "en": "CAMERA ZOOM",
+  "id": "ZOOM KAMERA"
+ },
+ "SET_UI_SCALE": {
+  "en": "BUTTON SIZE",
+  "id": "UKURAN TOMBOL"
+ },
+ "SET_BTN_ALPHA": {
+  "en": "BUTTON OPACITY",
+  "id": "TRANSPARANSI"
+ },
+ "SET_JOYSTICK": {
+  "en": "JOYSTICK",
+  "id": "JOYSTICK"
+ },
+ "JOY_FIXED": {
+  "en": "FIXED",
+  "id": "TETAP"
+ },
+ "JOY_FLOAT": {
+  "en": "FOLLOW FINGER",
+  "id": "IKUT JARI"
+ },
+ "SET_BRIGHTNESS": {
+  "en": "BRIGHTNESS",
+  "id": "KECERAHAN"
+ },
+ "SET_VIGNETTE": {
+  "en": "EDGE SHADOW",
+  "id": "BAYANGAN TEPI"
+ },
+ "SET_FPS": {
+  "en": "SHOW FPS",
+  "id": "TAMPILKAN FPS"
+ },
+ "SET_RESET": {
+  "en": "RESET",
+  "id": "RESET"
+ },
+ "AUTO": {
+  "en": "AUTO",
+  "id": "AUTO"
+ }
+}
