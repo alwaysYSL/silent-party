@@ -29,7 +29,8 @@ dan `docs/ARCHITECTURE.md`.
 - Selesai tanpa satu pun laporan polisi = **GHOST BONUS** +2000 dan 3 bintang.
 
 ## Install di HP
-1. Unduh `silent-party.apk` dari halaman Releases repo ini.
+1. Buka https://github.com/alwaysYSL/silent-party/raw/apk-builds/silent-party.apk di browser HP
+   (branch `apk-builds` hanya berisi APK terbaru).
 2. Buka file di HP → izinkan "Install unknown apps" untuk browser/file manager → Install.
 3. Build berikutnya ditandatangani key yang sama, jadi bisa di-install menimpa versi lama
    tanpa kehilangan save.
