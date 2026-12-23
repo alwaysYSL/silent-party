@@ -153,6 +153,7 @@ func show_characters() -> void:
 	box.add_child(title)
 	var grid := GridContainer.new()
 	grid.columns = 2
+	grid.add_theme_constant_override("v_separation", 1)
 	var stars := Game.total_stars()
 	var sel: String = Game.save_data.get("selected_character", "drifter")
 	for c in Game.characters:
