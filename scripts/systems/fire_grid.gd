@@ -15,6 +15,7 @@ var level: Node
 var _cells: Dictionary = {}          # Vector2i -> [time_left, spread_t, sprite_idx]
 var _burned: Dictionary = {}         # tile yang sudah pernah terbakar (tidak menyala lagi)
 var _flames: Array[Sprite2D] = []
+var _glows: Array[Sprite2D] = []     # cahaya oranye per api (ruangan jadi oranye seperti referensi)
 var _free: Array[int] = []
 var _anim_t := 0.0
 var _kill_t := 0.0
@@ -24,7 +25,11 @@ var _buf: Array = []
 var _to_ignite: Array[Vector2i] = []
 
 
+var _add_mat := CanvasItemMaterial.new()
+
+
 func _ready() -> void:
+	_add_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	for f in 4:
 		_frames.append(Game.fx_rect("fire_%d" % f))
 	for i in MAX_FLAMES:
@@ -37,6 +42,16 @@ func _ready() -> void:
 		s.z_index = 30
 		add_child(s)
 		_flames.append(s)
+		var gl := Sprite2D.new()
+		gl.texture = Game.tex_glow
+		gl.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		gl.material = _add_mat
+		gl.modulate = Color(1.0, 0.45, 0.12, 0.28)
+		gl.scale = Vector2(0.55, 0.55)
+		gl.visible = false
+		gl.z_index = 21
+		add_child(gl)
+		_glows.append(gl)
 		_free.append(MAX_FLAMES - 1 - i)
 
 
@@ -61,6 +76,8 @@ func ignite(c: Vector2i, exact := false) -> void:
 	s.position = GridWorld.to_world(c) + Vector2(0, 8)
 	s.visible = true
 	s.region_rect = _frames[randi() % 4]
+	_glows[idx].position = s.position + Vector2(0, -6)
+	_glows[idx].visible = true
 	_cells[c] = [BURN_TIME + randf() * 2.0, SPREAD_TIME, idx]
 	_burned[c] = true
 	g.set_burning(c, true)
@@ -82,6 +99,7 @@ func _process(delta: float) -> void:
 		data[1] -= delta
 		var s := _flames[data[2]]
 		s.region_rect = _frames[(frame_shift + c.x + c.y) % 4]
+		_glows[data[2]].modulate.a = 0.22 + 0.08 * sin(_anim_t * 0.7 + c.x)
 		if data[1] <= 0.0 and data[0] > 2.0:
 			data[1] = 99.0   # hanya menyebar sekali
 			var r := g.room_of(c)
@@ -94,6 +112,7 @@ func _process(delta: float) -> void:
 	for c in to_remove:
 		var data: Array = _cells[c]
 		_flames[data[2]].visible = false
+		_glows[data[2]].visible = false
 		_free.append(data[2])
 		_cells.erase(c)
 		g.set_burning(c, false)

@@ -31,11 +31,11 @@ func _init() -> void:
 	add_child(shadow)
 	body = Sprite2D.new()
 	body.centered = false
-	body.offset = Vector2(-12, -23)
+	body.offset = Vector2(-16, -30)
 	body.region_enabled = true
 	add_child(body)
 	icon = Sprite2D.new()
-	icon.position = Vector2(0, -30)
+	icon.position = Vector2(0, -36)
 	icon.visible = false
 	add_child(icon)
 
@@ -106,11 +106,14 @@ func face_dir(dir: Vector2) -> void:
 	facing = dir.normalized()
 
 
+## Sprite hanya punya 2 arah: setengah menghadap (3/4, wajah ke kanan) dan belakang.
+## Gerak ke kiri = flip horizontal. Flip hanya diubah jika ada komponen x yang jelas
+## supaya tidak berkedip saat berjalan lurus ke atas/bawah.
 func walk_anim_name() -> String:
-	if absf(facing.x) > absf(facing.y) * 1.1:
+	if absf(facing.x) > 0.3:
 		body.flip_h = facing.x < 0
+	if absf(facing.x) > absf(facing.y) * 1.1:
 		return "walk_side"
-	body.flip_h = false
 	return "walk_down" if facing.y >= 0 else "walk_up"
 
 

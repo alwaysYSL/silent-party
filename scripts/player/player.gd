@@ -171,7 +171,8 @@ func _kill(target: NPC) -> void:
 func _play_stab() -> void:
 	_stab_t = 0.2
 	var side := absf(facing.x) > absf(facing.y)
-	body.flip_h = side and facing.x < 0
+	if absf(facing.x) > 0.3:
+		body.flip_h = facing.x < 0
 	anim = "stab_side" if side else "stab_down"
 	stop_anim()
 

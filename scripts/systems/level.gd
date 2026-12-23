@@ -83,33 +83,61 @@ func _build_world() -> void:
 	grid.setup(data["map"], tdefs)
 
 	var bg := CanvasModulate.new()
-	bg.color = Color(0.84, 0.8, 0.96)
+	bg.color = Color(0.92, 0.9, 1.0)
 	add_child(bg)
 
 	# --- tilemap dari atlas tiles.png (TileSet dibuat di kode, tanpa editor) ---
+	var per_row: int = Game.tiles_meta["per_row"]
+	var anim_frames := {}          # index tile pertama -> jumlah frame (lantai dansa)
+	var skip := {}
+	for ch in tdefs:
+		var n: int = int(tdefs[ch].get("anim", 0))
+		if n > 1:
+			var first: int = tdefs[ch]["variants"][0]
+			if first % per_row + n <= per_row:   # frame harus satu baris di atlas
+				anim_frames[first] = n
+				for k in range(1, n):
+					skip[first + k] = true
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(16, 16)
 	var src := TileSetAtlasSource.new()
 	src.texture = Game.tex_tiles
 	src.texture_region_size = Vector2i(16, 16)
-	var per_row: int = Game.tiles_meta["per_row"]
 	for i in int(Game.tiles_meta["count"]):
-		src.create_tile(Vector2i(i % per_row, i / per_row))
+		if skip.has(i):
+			continue
+		var ac := Vector2i(i % per_row, i / per_row)
+		src.create_tile(ac)
+		if anim_frames.has(i):
+			src.set_tile_animation_frames_count(ac, anim_frames[i])
+			for f in anim_frames[i]:
+				src.set_tile_animation_frame_duration(ac, f, 0.45)
 	ts.add_source(src, 0)
 	tilemap = TileMapLayer.new()
 	tilemap.tile_set = ts
 	tilemap.z_index = -10
 	add_child(tilemap)
-	var wall_front: int = Game.tiles_meta["wall_front"]
+	var ao_layer := TileMapLayer.new()
+	ao_layer.tile_set = ts
+	ao_layer.z_index = -8
+	add_child(ao_layer)
+	var ao: Dictionary = Game.tiles_meta["ao"]
 	for y in grid.h:
 		for x in grid.w:
-			var ch := grid.char_at(Vector2i(x, y))
-			var d: Dictionary = tdefs.get(ch, tdefs[" "])
-			var variants: Array = d["variants"]
-			var idx: int = variants[(x * 7 + y * 13) % variants.size()]
-			if ch == "#" and grid.char_at(Vector2i(x, y + 1)) not in ["#", " "]:
-				idx = wall_front
-			tilemap.set_cell(Vector2i(x, y), 0, Vector2i(idx % per_row, idx / per_row))
+			var c := Vector2i(x, y)
+			var ch := grid.char_at(c)
+			var idx: int
+			if ch in WALL_CHARS:
+				idx = _wall_tile(c)
+			else:
+				var d: Dictionary = tdefs.get(ch, tdefs[" "])
+				var variants: Array = d["variants"]
+				idx = variants[(x * 7 + y * 13) % variants.size()]
+			tilemap.set_cell(c, 0, Vector2i(idx % per_row, idx / per_row))
+			var ak := _ao_key(c, tdefs)
+			if ak != "":
+				var ai: int = ao[ak]
+				ao_layer.set_cell(c, 0, Vector2i(ai % per_row, ai / per_row))
 
 	fx = FX.new()
 	add_child(fx)
@@ -124,9 +152,11 @@ func _build_world() -> void:
 		var cell := Vector2i(int(p[1]), int(p[2]))
 		var role: String = p[3] if p.size() > 3 else ""
 		var meta: Dictionary = Game.props_meta[pname]
-		for fy in maxi(1, meta["fh"]):
-			for fx_i in maxi(1, meta["fw"]):
-				grid.block(cell + Vector2i(fx_i, fy), meta["solid"], meta["occlude"])
+		var layer: String = meta.get("layer", "")
+		if layer == "":
+			for fy in maxi(1, meta["fh"]):
+				for fx_i in maxi(1, meta["fw"]):
+					grid.block(cell + Vector2i(fx_i, fy), meta["solid"], meta["occlude"])
 		if role != "":
 			var it: Interactable = ROLE_SCRIPTS[role].new()
 			entities.add_child(it)
@@ -143,9 +173,25 @@ func _build_world() -> void:
 			var r: Array = meta["rect"]
 			s.region_rect = Rect2(r[0], r[1], r[2], r[3])
 			s.centered = false
-			s.offset = Vector2(-r[2] * 0.5, -r[3])
-			s.position = Vector2((cell.x + maxi(1, meta["fw"]) * 0.5) * 16.0, (cell.y + maxi(1, meta["fh"])) * 16.0)
-			entities.add_child(s)
+			var fw: int = maxi(1, meta["fw"])
+			var fh: int = maxi(1, meta["fh"])
+			match layer:
+				"floor":
+					# karpet/keset: digambar di atas lantai, di bawah semua aktor
+					s.position = Vector2(cell) * 16.0
+					s.z_index = -9
+					add_child(s)
+				"wall":
+					# dekor di muka dinding
+					s.offset = Vector2(-r[2] * 0.5, -r[3])
+					s.position = Vector2((cell.x + fw * 0.5) * 16.0, (cell.y + 1) * 16.0 - 2.0)
+					s.z_index = -7
+					add_child(s)
+				_:
+					var pad: float = meta.get("shadow_pad", 0)
+					s.offset = Vector2(-(r[2] - pad) * 0.5, -(r[3] - pad))
+					s.position = Vector2((cell.x + fw * 0.5) * 16.0, (cell.y + fh) * 16.0)
+					entities.add_child(s)
 	# interactable dibuat sebelum semua prop diblok; hitung ulang posisi berdiri
 	for it in interactables:
 		var front := Vector2i(it.footprint.position.x + it.footprint.size.x / 2, it.footprint.end.y)
@@ -183,13 +229,69 @@ func _build_world() -> void:
 		var g := Sprite2D.new()
 		g.texture = Game.tex_glow
 		g.material = mat
+		g.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		var col: Array = gdef["color"]
-		g.modulate = Color(col[0], col[1], col[2], 0.45)
-		g.scale = Vector2.ONE * float(gdef["scale"])
-		g.position = GridWorld.tile_pos(gdef["pos"][0], gdef["pos"][1]) - Vector2(8, 8)
+		var alpha: float = gdef.get("alpha", 0.45)
+		g.modulate = Color(col[0], col[1], col[2], alpha)
+		var sc: float = gdef["scale"]
+		g.scale = Vector2(sc * float(gdef.get("sx", 1.0)), sc * float(gdef.get("sy", 1.0)))
+		g.position = GridWorld.tile_pos(gdef["pos"][0], gdef["pos"][1])
 		g.z_index = 20
 		add_child(g)
-		_glows.append([g, 0.45, float(gdef.get("pulse", 0))])
+		_glows.append([g, alpha, float(gdef.get("pulse", 0))])
+	# vignette layar (gelap di tepi, seperti referensi)
+	var vl := CanvasLayer.new()
+	vl.layer = 1
+	add_child(vl)
+	var vr := TextureRect.new()
+	vr.texture = load("res://assets/sprites/vignette.png")
+	vr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	vr.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	vr.stretch_mode = TextureRect.STRETCH_SCALE
+	vr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vl.add_child(vr)
+
+
+const WALL_CHARS := ["#", "O"]
+
+
+func _is_open(c: Vector2i) -> bool:
+	var ch := grid.char_at(c)
+	return not (ch in WALL_CHARS) and ch != " "
+
+
+## Autotile dinding: mask tetangga terbuka (1=N 2=E 4=S 8=W). Jika selatan terbuka,
+## pakai tile "muka dinding" (interior/eksterior, jendela untuk 'O' di fasad).
+func _wall_tile(c: Vector2i) -> int:
+	var mask := 0
+	if _is_open(c + Vector2i.UP): mask |= 1
+	if _is_open(c + Vector2i.RIGHT): mask |= 2
+	if _is_open(c + Vector2i.DOWN): mask |= 4
+	if _is_open(c + Vector2i.LEFT): mask |= 8
+	if mask & 4:
+		var below: Dictionary = Game.tiles_meta["defs"].get(grid.char_at(c + Vector2i.DOWN), {})
+		var outdoor: bool = below.get("outdoor", false)
+		if grid.char_at(c) == "O" and outdoor:
+			return Game.tiles_meta["wall_window"]
+		var faces: Array = Game.tiles_meta["wall_face_out" if outdoor else "wall_face_in"]
+		return faces[mask & ~4]
+	return Game.tiles_meta["wall_top"][mask]
+
+
+## Bayangan ambient di lantai dalam ruangan yang menempel dinding.
+func _ao_key(c: Vector2i, tdefs: Dictionary) -> String:
+	var ch := grid.char_at(c)
+	if ch in WALL_CHARS:
+		return ""
+	var d: Dictionary = tdefs.get(ch, tdefs[" "])
+	if d["outdoor"] or d["solid"]:
+		return ""
+	var k := ""
+	if grid.char_at(c + Vector2i.UP) in WALL_CHARS: k += "n"
+	if grid.char_at(c + Vector2i.LEFT) in WALL_CHARS: k += "w"
+	if grid.char_at(c + Vector2i.RIGHT) in WALL_CHARS: k += "e"
+	return k if Game.tiles_meta["ao"].has(k) else ""
 
 
 func _spawn_actors() -> void:
@@ -427,7 +529,7 @@ func secure_body(b: NPC) -> void:
 	b.secured = true
 	b.body.region_rect = Rect2(_rect("body_bag"))
 	b.body.texture = Game.tex_props
-	b.body.offset = Vector2(-12, -8)
+	b.body.offset = Vector2(-15, -8)
 	b.body.modulate = Color.WHITE
 
 

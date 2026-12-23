@@ -165,7 +165,7 @@ func _run_main() -> void:
 	put(pl, 30, 13)
 	g = guests()
 	for i in 2:
-		put(g[i], 20 + i, 6)
+		put(g[i], 19 + i, 6)
 		g[i].activity_kind = "dance"
 		g[i].activity_time = 99
 	var k_before: int = level.kills

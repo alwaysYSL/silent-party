@@ -35,7 +35,8 @@ func setup(p_level: Node, p_prop: String, cell: Vector2i) -> void:
 func set_prop(p_prop: String) -> void:
 	var r: Array = Game.props_meta[p_prop]["rect"]
 	sprite.region_rect = Rect2(r[0], r[1], r[2], r[3])
-	sprite.offset = Vector2(-r[2] * 0.5, -r[3])
+	var pad: float = Game.props_meta[p_prop].get("shadow_pad", 0)
+	sprite.offset = Vector2(-(r[2] - pad) * 0.5, -(r[3] - pad))
 
 
 ## Jarak dari titik p ke footprint objek (px).

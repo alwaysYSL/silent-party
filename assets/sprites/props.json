@@ -1,470 +1,842 @@
 {
- "sofa_h": {
+ "sofa_green": {
   "rect": [
    0,
    0,
-   32,
-   22
+   51,
+   33
   ],
-  "fw": 2,
+  "fw": 3,
   "fh": 1,
   "solid": false,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
- "sofa_h_red": {
+ "sofa_red": {
   "rect": [
-   33,
+   52,
    0,
-   32,
-   22
+   51,
+   33
   ],
-  "fw": 2,
+  "fw": 3,
   "fh": 1,
   "solid": false,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
- "sofa_v": {
+ "sofa_tan": {
   "rect": [
-   66,
+   104,
    0,
-   18,
-   34
+   29,
+   53
   ],
   "fw": 1,
-  "fh": 2,
+  "fh": 3,
   "solid": false,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "armchair": {
   "rect": [
-   85,
+   134,
    0,
-   16,
-   18
+   27,
+   29
   ],
   "fw": 1,
   "fh": 1,
   "solid": false,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
- "coffee_table": {
+ "armchair_tan": {
   "rect": [
-   102,
+   162,
    0,
-   32,
-   18
-  ],
-  "fw": 2,
-  "fh": 1,
-  "solid": true,
-  "occlude": false
- },
- "tv": {
-  "rect": [
-   135,
-   0,
-   32,
-   26
-  ],
-  "fw": 2,
-  "fh": 1,
-  "solid": true,
-  "occlude": false
- },
- "bookshelf": {
-  "rect": [
-   168,
-   0,
-   32,
-   30
-  ],
-  "fw": 2,
-  "fh": 1,
-  "solid": true,
-  "occlude": true
- },
- "plant": {
-  "rect": [
-   201,
-   0,
-   16,
-   24
+   27,
+   29
   ],
   "fw": 1,
   "fh": 1,
-  "solid": true,
-  "occlude": false
+  "solid": false,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
- "bar_counter": {
+ "coffee_table": {
   "rect": [
+   190,
    0,
    35,
-   48,
-   26
+   23
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "tv": {
+  "rect": [
+   226,
+   0,
+   47,
+   39
   ],
   "fw": 3,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "bookshelf": {
+  "rect": [
+   274,
+   0,
+   37,
+   47
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": true,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "plant_big": {
+  "rect": [
+   312,
+   0,
+   33,
+   37
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "plant": {
+  "rect": [
+   346,
+   0,
+   21,
+   29
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "bar_counter": {
+  "rect": [
+   368,
+   0,
+   67,
+   37
+  ],
+  "fw": 4,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "stool": {
+  "rect": [
+   436,
+   0,
+   15,
+   19
+  ],
+  "fw": 0,
+  "fh": 0,
+  "solid": false,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "punch_bowl": {
   "rect": [
-   49,
-   35,
-   16,
-   20
+   452,
+   0,
+   25,
+   29
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "punch_bowl_poison": {
   "rect": [
-   66,
-   35,
-   16,
-   20
+   478,
+   0,
+   25,
+   29
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "cooler": {
+  "rect": [
+   0,
+   54,
+   31,
+   31
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "fridge": {
   "rect": [
-   83,
-   35,
-   16,
-   30
+   32,
+   54,
+   29,
+   47
   ],
-  "fw": 1,
+  "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": true
+  "occlude": true,
+  "layer": "",
+  "shadow_pad": 3
  },
  "stove": {
   "rect": [
-   100,
+   62,
+   54,
    35,
-   16,
-   20
+   33
   ],
-  "fw": 1,
+  "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "stove_on": {
   "rect": [
-   117,
+   98,
+   54,
    35,
-   16,
-   20
+   33
   ],
-  "fw": 1,
+  "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "counter": {
   "rect": [
    134,
-   35,
-   16,
-   20
+   54,
+   19,
+   33
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "counter_micro": {
+  "rect": [
+   154,
+   54,
+   19,
+   33
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "sink": {
   "rect": [
-   151,
-   35,
-   16,
-   20
+   174,
+   54,
+   19,
+   33
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "dining_table": {
   "rect": [
-   168,
-   35,
-   32,
-   28
+   194,
+   54,
+   43,
+   39
   ],
   "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "toilet": {
   "rect": [
-   201,
-   35,
-   16,
-   18
+   238,
+   54,
+   23,
+   29
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "bathtub": {
   "rect": [
-   218,
-   35,
-   32,
-   18
+   262,
+   54,
+   67,
+   37
   ],
-  "fw": 2,
-  "fh": 1,
+  "fw": 4,
+  "fh": 2,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "bath_sink": {
   "rect": [
-   0,
-   66,
-   16,
-   18
+   330,
+   54,
+   27,
+   33
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "bed": {
   "rect": [
-   17,
-   66,
-   32,
-   34
+   358,
+   54,
+   51,
+   59
   ],
-  "fw": 2,
-  "fh": 2,
+  "fw": 3,
+  "fh": 3,
   "solid": false,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "nightstand": {
   "rect": [
-   50,
-   66,
-   16,
-   20
+   410,
+   54,
+   19,
+   33
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "wardrobe": {
   "rect": [
-   67,
-   66,
-   16,
-   30
+   430,
+   54,
+   33,
+   49
   ],
-  "fw": 1,
+  "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": true
+  "occlude": true,
+  "layer": "",
+  "shadow_pad": 3
  },
  "closet": {
   "rect": [
-   84,
-   66,
-   32,
-   30
+   464,
+   54,
+   35,
+   45
   ],
   "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": true
+  "occlude": true,
+  "layer": "",
+  "shadow_pad": 3
  },
  "closet_open": {
   "rect": [
-   117,
-   66,
-   32,
-   30
+   0,
+   114,
+   35,
+   45
   ],
   "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": true
+  "occlude": true,
+  "layer": "",
+  "shadow_pad": 3
  },
  "dj_booth": {
   "rect": [
-   150,
-   66,
-   32,
-   22
+   36,
+   114,
+   53,
+   35
   ],
-  "fw": 2,
+  "fw": 3,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "speaker": {
   "rect": [
-   183,
-   66,
-   16,
-   30
+   90,
+   114,
+   23,
+   43
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": true
+  "occlude": true,
+  "layer": "",
+  "shadow_pad": 3
  },
  "speaker_broken": {
   "rect": [
-   200,
-   66,
-   16,
-   30
+   114,
+   114,
+   23,
+   43
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": true
+  "occlude": true,
+  "layer": "",
+  "shadow_pad": 3
  },
  "phone": {
   "rect": [
-   217,
-   66,
-   16,
-   22
+   138,
+   114,
+   21,
+   31
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "fireplace": {
+  "rect": [
+   160,
+   114,
+   51,
+   43
+  ],
+  "fw": 3,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "floor_lamp": {
+  "rect": [
+   212,
+   114,
+   17,
+   43
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "dumpster": {
   "rect": [
-   0,
-   101,
-   32,
-   24
+   230,
+   114,
+   43,
+   35
   ],
   "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "dumpster_open": {
   "rect": [
-   33,
-   101,
-   32,
-   24
+   274,
+   114,
+   43,
+   35
   ],
   "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "tree": {
   "rect": [
-   66,
-   101,
-   40,
-   44
+   318,
+   114,
+   67,
+   79
   ],
   "fw": 2,
   "fh": 1,
   "solid": true,
-  "occlude": true
+  "occlude": true,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "tree_small": {
+  "rect": [
+   386,
+   114,
+   47,
+   57
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": true,
+  "layer": "",
+  "shadow_pad": 3
  },
  "bush": {
   "rect": [
-   107,
-   101,
-   16,
-   16
+   434,
+   114,
+   29,
+   25
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "lamp_post": {
   "rect": [
-   124,
-   101,
-   16,
-   36
+   464,
+   114,
+   19,
+   53
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "globe_lamp": {
+  "rect": [
+   484,
+   114,
+   25,
+   33
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "grill": {
   "rect": [
-   141,
-   101,
-   16,
-   20
+   0,
+   194,
+   25,
+   31
   ],
   "fw": 1,
   "fh": 1,
   "solid": true,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
+ },
+ "cart": {
+  "rect": [
+   26,
+   194,
+   47,
+   43
+  ],
+  "fw": 3,
+  "fh": 1,
+  "solid": true,
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "police_car": {
   "rect": [
-   158,
-   101,
-   56,
-   30
+   74,
+   194,
+   71,
+   39
   ],
   "fw": 0,
   "fh": 0,
   "solid": false,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "police_car_flash": {
   "rect": [
-   0,
    146,
-   56,
-   30
+   194,
+   71,
+   39
   ],
   "fw": 0,
   "fh": 0,
   "solid": false,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 3
  },
  "body_bag": {
   "rect": [
-   57,
-   146,
-   24,
+   218,
+   194,
+   30,
    12
   ],
   "fw": 0,
   "fh": 0,
   "solid": false,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 0
  },
  "puddle": {
   "rect": [
-   82,
-   146,
+   249,
+   194,
    32,
    16
   ],
   "fw": 0,
   "fh": 0,
   "solid": false,
-  "occlude": false
+  "occlude": false,
+  "layer": "",
+  "shadow_pad": 0
+ },
+ "rug_hall": {
+  "rect": [
+   282,
+   194,
+   160,
+   64
+  ],
+  "fw": 10,
+  "fh": 4,
+  "solid": false,
+  "occlude": false,
+  "layer": "floor",
+  "shadow_pad": 0
+ },
+ "rug_living": {
+  "rect": [
+   443,
+   194,
+   64,
+   64
+  ],
+  "fw": 4,
+  "fh": 4,
+  "solid": false,
+  "occlude": false,
+  "layer": "floor",
+  "shadow_pad": 0
+ },
+ "rug_bed": {
+  "rect": [
+   0,
+   259,
+   80,
+   48
+  ],
+  "fw": 5,
+  "fh": 3,
+  "solid": false,
+  "occlude": false,
+  "layer": "floor",
+  "shadow_pad": 0
+ },
+ "bath_mat": {
+  "rect": [
+   81,
+   259,
+   28,
+   14
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": false,
+  "occlude": false,
+  "layer": "floor",
+  "shadow_pad": 0
+ },
+ "toilet_mat": {
+  "rect": [
+   110,
+   259,
+   18,
+   14
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": false,
+  "occlude": false,
+  "layer": "floor",
+  "shadow_pad": 0
+ },
+ "welcome_mat": {
+  "rect": [
+   129,
+   259,
+   30,
+   12
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": false,
+  "occlude": false,
+  "layer": "floor",
+  "shadow_pad": 0
+ },
+ "banner": {
+  "rect": [
+   160,
+   259,
+   52,
+   16
+  ],
+  "fw": 4,
+  "fh": 1,
+  "solid": false,
+  "occlude": false,
+  "layer": "wall",
+  "shadow_pad": 0
+ },
+ "painting": {
+  "rect": [
+   213,
+   259,
+   22,
+   14
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": false,
+  "occlude": false,
+  "layer": "wall",
+  "shadow_pad": 0
+ },
+ "painting_small": {
+  "rect": [
+   236,
+   259,
+   14,
+   12
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": false,
+  "occlude": false,
+  "layer": "wall",
+  "shadow_pad": 0
+ },
+ "neon_sign": {
+  "rect": [
+   251,
+   259,
+   30,
+   14
+  ],
+  "fw": 2,
+  "fh": 1,
+  "solid": false,
+  "occlude": false,
+  "layer": "wall",
+  "shadow_pad": 0
+ },
+ "clock": {
+  "rect": [
+   282,
+   259,
+   12,
+   12
+  ],
+  "fw": 1,
+  "fh": 1,
+  "solid": false,
+  "occlude": false,
+  "layer": "wall",
+  "shadow_pad": 0
  }
 }

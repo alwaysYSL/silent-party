@@ -682,7 +682,6 @@ func die(cause: String) -> void:
 	murder = cause == "melee"
 	stop_moving()
 	show_icon("")
-	body.flip_h = false
 	anim = "dead"
 	stop_anim()
 	shadow.visible = false

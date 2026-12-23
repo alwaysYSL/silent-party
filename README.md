@@ -42,7 +42,8 @@ Kebutuhan: Godot 4.4.1 (+ export templates), Android SDK (`platform-tools`,
 ```bash
 # 1. (opsional) generate ulang aset dari kode
 pip install pillow numpy
-python tools/gen_sprites.py          # sprite karakter/tile/prop/fx/ui/font -> assets/
+python tools/gen_sprites.py          # semua sprite: karakter (gen_characters.py), lingkungan
+                                     # (gen_env.py: tile, prop, cahaya), fx, ui, font -> assets/
 python tools/gen_audio.py            # SFX + musik sintesis -> assets/audio/
 python tools/levels/house.py         # layout level -> data/levels/house.json
 python tools/preview_level.py house  # pratinjau PNG -> docs/
@@ -75,10 +76,11 @@ tools/           generator aset, builder level, skrip build APK, keystore
 ```
 
 ### Menambah konten tanpa kode baru
-- **NPC/varian baru**: tambahkan spec di `SPECIAL_SPECS` atau ubah jumlah `guest_specs()` di
-  `tools/gen_sprites.py`, jalankan ulang → varian otomatis ada di `characters.json` dan bisa
+- **NPC/varian baru**: tambahkan spec di `SPECIALS` atau ubah `guest_specs()` di
+  `tools/gen_characters.py`, jalankan ulang → varian otomatis ada di `characters.json` dan bisa
   dipakai di level lewat `"variant": "<id>"`.
-- **Prop baru**: tambah fungsi gambar + entri `items` di `build_props()`.
+- **Prop baru**: tambah fungsi gambar + `add(...)` di `build_props()` (`tools/gen_env.py`).
+  `layer`: kosong = furnitur (y-sort, bayangan jatuh), `floor` = karpet, `wall` = dekor dinding.
 - **Level baru**: buat `data/levels/<id>.json` (map ASCII, props, slots, npcs) lalu daftarkan di
   `data/levels/index.json`.
 
