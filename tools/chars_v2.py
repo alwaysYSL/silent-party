@@ -2,10 +2,11 @@
 """
 SILENT PARTY - generator karakter v2 (gaya Party Hard).
 
-Rasio dari studi referensi (tinggi badan = 100%):
-  kepala 18% | leher 5% | badan 24% | sabuk 4% | kaki 42% | sepatu 7%
-  lebar bahu ~20% tinggi, lengan 1 px, tangan melebar keluar di pinggul.
-Figur 26 px dalam sel 32x32 (kaki di y=29).
+Rasio (tinggi badan = 100%), hasil tinjauan ulang terhadap referensi:
+  kepala 20% | leher 4% | badan 32% | sabuk 4% | kaki 32% | sepatu 8%
+  Badan (baju+sabuk) kira-kira sepanjang celana; lengan 1 px lurus di sisi badan,
+  tangan segaris dengan lengan dan jatuh sedikit di bawah sabuk.
+Figur 25 px dalam sel 32x32 (y 4..28, sol sepatu di y=28).
 
 Ciri wajib:
 - Tanpa outline, tanpa wajah (kepala = rambut bervolume + blok kulit).
@@ -82,11 +83,13 @@ HEAD = {
         "....Ss...",
     ],
 }
-# badan: 9 kolom, mulai y 10, 8 baris (bahu .. pinggul). Lengan digambar terpisah.
+# badan: 9 kolom, mulai y 10, 10 baris (8 baju, sabuk, pinggul). Lengan digambar terpisah.
 TORSO = {
     "down": [
         "..TTSTT..",
         "..DTSTT..",
+        "..DTTTT..",
+        "..DTTTT..",
         "..DTTTT..",
         "..DTTTT..",
         "..DTTTT..",
@@ -101,10 +104,14 @@ TORSO = {
         "..DTTTT..",
         "..DTTTT..",
         "..DTTTT..",
+        "..DTTTT..",
+        "..DTTTT..",
         "..RRRRR..",
         "..PPPPp..",
     ],
     "side": [
+        "...TTTT..",
+        "...TTTT..",
         "...TTTT..",
         "...TTTT..",
         "...TTTT..",
@@ -185,43 +192,40 @@ def arm(img, shoulder, elbow, wrist, hand, pal, spec, dark=False, back=False, se
 # ----------------------------------------------------------------------------- depan / belakang
 def pose_front(frame, act):
     p = {"bob": 0, "sway": 0,
-         "hipL": (13, 18), "hipR": (16, 18), "kneeL": (13, 22.5), "kneeR": (16, 22.5),
+         "hipL": (13, 20), "hipR": (16, 20), "kneeL": (13, 23.5), "kneeR": (16, 23.5),
          "ankL": (13, 26), "ankR": (16, 26), "liftL": 0, "liftR": 0,
-         "armL": [(12, 11), (12, 13.5), (12, 16)], "handL": [(12, 17), (11, 17), (11, 18)],
-         "armR": [(18, 11), (18, 13.5), (18, 16)], "handR": [(18, 17), (19, 17), (19, 18)]}
+         "armL": [(12, 11), (12, 14.5), (12, 18)], "handL": [(12, 19), (12, 20)],
+         "armR": [(18, 11), (18, 14.5), (18, 18)], "handR": [(18, 19), (18, 20)]}
     if act == "walk":
         if frame == 1:
-            p.update(kneeR=(16, 22), ankR=(16, 25),
-                     armL=[(12, 11), (12, 13.5), (12, 16)], handL=[(12, 17), (12, 18)],
-                     armR=[(18, 11), (18, 13), (18, 15)], handR=[(18, 16)])
+            p.update(kneeR=(16, 23), ankR=(16, 25),
+                     armR=[(18, 11), (18, 14), (18, 17)], handR=[(18, 18)])
         elif frame == 3:
-            p.update(kneeL=(13, 22), ankL=(13, 25),
-                     armL=[(12, 11), (12, 13), (12, 15)], handL=[(12, 16)],
-                     armR=[(18, 11), (18, 13.5), (18, 16)], handR=[(18, 17), (18, 18)])
-        # frame 0/2: tangan rileks melebar keluar seperti referensi
+            p.update(kneeL=(13, 23), ankL=(13, 25),
+                     armL=[(12, 11), (12, 14), (12, 17)], handL=[(12, 18)])
     elif act == "dance":
         sw = [0, 1, 0, -1][frame]
         b = [0, 1, 0, 1][frame]
-        p.update(bob=b, sway=sw, hipL=(13 + sw, 18 + b), hipR=(16 + sw, 18 + b),
-                 kneeL=(13 + sw * 0.5, 22.5 + b * 0.5), kneeR=(16 + sw * 0.5, 22.5 + b * 0.5))
-        up_l = [(12 + sw, 11 + b), (11 + sw, 8 + b), (11 + sw, 6 + b)], [(11 + sw, 5 + b)]
-        up_r = [(18 + sw, 11 + b), (19 + sw, 8 + b), (19 + sw, 6 + b)], [(19 + sw, 5 + b)]
-        dn_l = [(12 + sw, 11 + b), (11 + sw, 13.5 + b), (11 + sw, 15 + b)], [(10 + sw, 16 + b)]
-        dn_r = [(18 + sw, 11 + b), (19 + sw, 13.5 + b), (19 + sw, 15 + b)], [(20 + sw, 16 + b)]
+        p.update(bob=b, sway=sw, hipL=(13 + sw, 20 + b), hipR=(16 + sw, 20 + b),
+                 kneeL=(13 + sw * 0.5, 23.5 + b * 0.5), kneeR=(16 + sw * 0.5, 23.5 + b * 0.5))
+        up_l = [(12 + sw, 11 + b), (11 + sw, 7 + b), (11 + sw, 4 + b)], [(11 + sw, 3 + b)]
+        up_r = [(18 + sw, 11 + b), (19 + sw, 7 + b), (19 + sw, 4 + b)], [(19 + sw, 3 + b)]
+        dn_l = [(12 + sw, 11 + b), (11 + sw, 14.5 + b), (11 + sw, 17 + b)], [(10 + sw, 18 + b)]
+        dn_r = [(18 + sw, 11 + b), (19 + sw, 14.5 + b), (19 + sw, 17 + b)], [(20 + sw, 18 + b)]
         L, R = {0: (up_l, up_r), 1: (up_l, dn_r), 2: (up_l, up_r), 3: (dn_l, up_r)}[frame]
         p["armL"], p["handL"] = L
         p["armR"], p["handR"] = R
     elif act == "panic":
         o = frame
-        p.update(armL=[(12, 11), (11, 8 + o), (11, 6 + o)], handL=[(11, 5 + o)],
-                 armR=[(18, 11), (19, 8 + (1 - o)), (19, 6 + (1 - o))], handR=[(19, 5 + (1 - o))])
+        p.update(armL=[(12, 11), (11, 7 + o), (11, 4 + o)], handL=[(11, 3 + o)],
+                 armR=[(18, 11), (19, 7 + (1 - o)), (19, 4 + (1 - o))], handR=[(19, 3 + (1 - o))])
     elif act == "drink":
         if frame == 0:
-            p.update(armR=[(18, 11), (19, 13), (18, 15)], handR=[(17, 15)])
+            p.update(armR=[(18, 11), (19, 14), (18, 16)], handR=[(17, 16)])
         else:
-            p.update(armR=[(18, 11), (19, 12), (18, 10)], handR=[(17, 9)])
+            p.update(armR=[(18, 11), (19, 14), (18, 10)], handR=[(17, 9)])
     elif act == "stab":
-        p.update(armR=[(18, 11), (19, 13), (20, 15)], handR=[(20, 16)])
+        p.update(armR=[(18, 11), (19, 14), (20, 17)], handR=[(20, 18)])
     return p
 
 
@@ -251,21 +255,21 @@ def render_front(spec, frame=0, view="down", act="walk"):
 
 # ----------------------------------------------------------------------------- samping (hadap kanan)
 SIDE_WALK = [
-    {"kF": (16, 22.5), "aF": (17.5, 26), "kB": (14, 22.5), "aB": (12.5, 26), "sw": 2},
-    {"kF": (15, 22.5), "aF": (14.5, 26), "kB": (15.5, 22), "aB": (14.5, 25), "sw": 0},
-    {"kF": (14, 22.5), "aF": (12.5, 26), "kB": (16, 22.5), "aB": (17.5, 26), "sw": -2},
-    {"kF": (15.5, 22), "aF": (14.5, 25), "kB": (15, 22.5), "aB": (14.5, 26), "sw": 0},
+    {"kF": (16, 23.5), "aF": (17.5, 26), "kB": (14, 23.5), "aB": (12.5, 26), "sw": 2},
+    {"kF": (15, 23.5), "aF": (14.5, 26), "kB": (15.5, 23), "aB": (14.5, 25), "sw": 0},
+    {"kF": (14, 23.5), "aF": (12.5, 26), "kB": (16, 23.5), "aB": (17.5, 26), "sw": -2},
+    {"kF": (15.5, 23), "aF": (14.5, 25), "kB": (15, 23.5), "aB": (14.5, 26), "sw": 0},
 ]
 
 
 def render_side(spec, frame=0, act="walk"):
     pal = palette(spec)
     img = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
-    L = SIDE_WALK[frame] if act == "walk" else {"kF": (15, 22.5), "aF": (15, 26), "kB": (14.5, 22.5), "aB": (14, 26), "sw": 0}
-    hip, sw = (14.5, 18), L["sw"]
+    L = SIDE_WALK[frame] if act == "walk" else {"kF": (15, 23.5), "aF": (15, 26), "kB": (14.5, 23.5), "aB": (14, 26), "sw": 0}
+    hip, sw = (14.5, 20), L["sw"]
     sh = (15.5, 11)
     if act == "walk":   # lengan belakang
-        arm(img, sh, (15.5 + sw * 0.4, 13.5), (15.5 + sw * 0.8, 16), [(15.5 + sw * 0.9, 17)], pal, spec,
+        arm(img, sh, (15.5 + sw * 0.4, 14.5), (15.5 + sw * 0.8, 18), [(15.5 + sw * 0.9, 19)], pal, spec,
             dark=True, back=True)
     leg(img, hip, L["kB"], L["aB"], pal, side=True, back=True)
     leg(img, hip, L["kF"], L["aF"], pal, side=True)
@@ -276,7 +280,7 @@ def render_side(spec, frame=0, act="walk"):
         for i in range(1, 4):
             put(img, 19 + i, 13, pal["K"] if i < 3 else pal["k"])
     else:
-        arm(img, sh, (15.5 - sw * 0.4, 13.5), (15.5 - sw * 0.8, 16), [(15.5 - sw * 0.9, 17)], pal, spec, sep=True)
+        arm(img, sh, (15.5 - sw * 0.4, 14.5), (15.5 - sw * 0.8, 18), [(15.5 - sw * 0.9, 19)], pal, spec, sep=True)
     return img
 
 
@@ -286,9 +290,9 @@ def render_sit(spec):
     hip = (14, 21)
     leg(img, hip, (17.5, 21), (18, 26), pal, side=True, back=True)
     leg(img, hip, (18.5, 21.5), (19, 26), pal, side=True)
-    stamp(img, TORSO["side"][:7], X0 - 1, 14, pal)
-    stamp(img, HEAD["side"], X0 - 1, 8, pal)
-    arm(img, (14.5, 15), (15, 17.5), (16.5, 19.5), [(17, 20)], pal, spec, sep=True)
+    stamp(img, TORSO["side"][:9], X0 - 1, 12, pal)
+    stamp(img, HEAD["side"], X0 - 1, 6, pal)
+    arm(img, (14.5, 13), (15, 16.5), (16.5, 19.5), [(17, 20)], pal, spec, sep=True)
     return img
 
 
